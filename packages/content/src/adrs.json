@@ -325,6 +325,32 @@
     "supersedes": ["myself-app-0010"]
   },
   {
+    "id": "myself-app-0027",
+    "number": 27,
+    "title": "TypeScript 7 waits for its API",
+    "status": "accepted",
+    "date": "2026-11-30",
+    "area": "platform",
+    "revisions": 0,
+    "readWhen": "about to move the workspace to TypeScript 7, `nx` fails with `tsModule.readConfigFile is not a function`, `typescript-eslint` warns about an unsupported TypeScript version, or the type check feels slow enough to want the native compiler",
+    "summary": "The workspace stays on TypeScript 6.0.3, as one compiler. There is no alias and no second `typecheck`.",
+    "project": "myself-app",
+    "supersedes": []
+  },
+  {
+    "id": "myself-app-0028",
+    "number": 28,
+    "title": "Every page is held to WCAG 2.2 AA",
+    "status": "accepted",
+    "date": "2026-11-30",
+    "area": "ui",
+    "revisions": 0,
+    "readWhen": "`a11y.spec.ts` fails, adding a page or a layout, giving a control an `aria-label`, styling a focus state, adding an animation, or a code block's colours change",
+    "summary": "axe on every page the export writes.\naxe on one page per layout in `light` and `dark`.\nA keyboard walk per layout.\nReduced motion per layout.\nCode blocks use `github-light-default` and `github-dark-default`, whose comments clear 4.5:1.",
+    "project": "myself-app",
+    "supersedes": []
+  },
+  {
     "id": "entifix-0001",
     "number": 1,
     "title": "The tier contract, and the seam a host configures across",

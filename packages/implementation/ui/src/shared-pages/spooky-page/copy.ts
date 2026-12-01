@@ -37,7 +37,8 @@ export const SPOOKY_COPY = {
       string
     >,
     undecided: 'Both at once',
-    measure: (side: GhostSide) => `Look at ${NAMES[side]}`,
+    /** Read before a ghost's name, so its button says what pressing does. */
+    look: 'Look at',
     again: 'Entangle them again',
     tap: 'Tap a ghost to look at it',
     idle: 'Nobody has looked yet: both are still undecided.',

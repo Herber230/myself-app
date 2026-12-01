@@ -49,7 +49,7 @@ const JOB =
   'cursor-pointer outline-none transition-opacity duration-200 data-[state=dim]:opacity-[0.3] motion-reduce:transition-none';
 
 const BOX =
-  'fill-(--color-surface) stroke-(--color-border) [stroke-width:1.5] transition-[fill,stroke] duration-200 motion-reduce:transition-none [[data-slot=pipeline-job]:hover_&]:stroke-(--color-primary) [[data-slot=pipeline-job]:focus-visible_&]:stroke-(--color-primary) [[aria-pressed=true]_&]:stroke-(--color-primary) [[data-state=lit]_&]:fill-(--color-primary) [[data-state=lit]_&]:stroke-(--color-primary) [[data-state=fails]_&]:fill-(--color-danger) [[data-state=fails]_&]:stroke-(--color-danger)';
+  'fill-(--color-surface) stroke-(--color-border) [stroke-width:1.5] transition-[fill,stroke] duration-200 motion-reduce:transition-none [[data-slot=pipeline-job]:hover_&]:stroke-(--color-primary) [[data-slot=pipeline-job]:focus-visible_&]:stroke-(--color-primary) [[data-slot=pipeline-job]:focus-visible_&]:[stroke-width:3] [[aria-pressed=true]_&]:stroke-(--color-primary) [[data-state=lit]_&]:fill-(--color-primary) [[data-state=lit]_&]:stroke-(--color-primary) [[data-state=fails]_&]:fill-(--color-danger) [[data-state=fails]_&]:stroke-(--color-danger)';
 
 const TEXT =
   'pointer-events-none fill-(--color-content) font-mono text-[12px] [text-anchor:middle] [[data-state=lit]_&]:fill-(--color-primary-content) [[data-state=lit]_&]:font-semibold [[data-state=fails]_&]:fill-(--color-danger-content)';

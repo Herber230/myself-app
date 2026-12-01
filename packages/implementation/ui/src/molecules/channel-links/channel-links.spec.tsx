@@ -16,7 +16,6 @@ describe('the channel links', () => {
             url: 'https://www.instagram.com/ab/',
             label: 'Instagram',
             handle: 'ab',
-            name: 'Instagram: ab',
           },
           {
             id: 'goodreads',
@@ -24,7 +23,6 @@ describe('the channel links', () => {
             url: 'https://www.goodreads.com/ab',
             label: 'Goodreads',
             handle: 'Ab',
-            name: 'Goodreads: Ab',
           },
         ]}
       />,
@@ -32,7 +30,7 @@ describe('the channel links', () => {
     expect(
       screen.getByRole('list', { name: 'Find me elsewhere' }),
     ).toBeTruthy();
-    const instagram = screen.getByRole('link', { name: 'Instagram: ab' });
+    const instagram = screen.getByRole('link', { name: /^Instagram\s*ab$/ });
     expect(instagram.getAttribute('href')).toBe(
       'https://www.instagram.com/ab/',
     );

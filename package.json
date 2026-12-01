@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "license": "UNLICENSED",
   "private": true,
-  "description": "Herber Colop's developer profile \u2014 a static site built on entifix.",
+  "description": "Herber Colop's developer profile — a static site built on entifix.",
   "engines": {
     "node": "26.4",
     "pnpm": "11.9"
@@ -12,6 +12,7 @@
     "prepare": "husky"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
     "@commitlint/cli": "21.2.3",
     "@commitlint/config-conventional": "21.2.3",
     "@commitlint/config-nx-scopes": "21.2.3",

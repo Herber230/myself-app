@@ -65,9 +65,11 @@ export function EntangledGhosts() {
               className="spooky-particle"
               data-state={state ?? 'both'}
               disabled={Boolean(measured)}
-              aria-label={COPY.measure(side)}
               onClick={() => look(side)}
             >
+              {/* The name is the text on the button, so voice control can
+                  say what it sees; the verb is for a screen reader. */}
+              <span className="sr-only">{COPY.look} </span>
               <span className="spooky-particle-figure">
                 <PumpkinGlyph className="spooky-particle-pumpkin" />
                 <GhostGlyph className="spooky-particle-ghost" />

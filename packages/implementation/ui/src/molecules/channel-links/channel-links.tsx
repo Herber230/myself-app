@@ -11,8 +11,6 @@ export interface ChannelLinkData {
   readonly label: string;
   /** The handle, under the name: "herbercolop". */
   readonly handle: string;
-  /** The link's accessible name, containing `label`: "Instagram: herbercolop". */
-  readonly name: string;
 }
 
 /**
@@ -44,7 +42,6 @@ export function ChannelLinks({
               href={channel.url}
               className="channel-link"
               data-channel={channel.type}
-              aria-label={channel.name}
             >
               <span className="channel-link-badge">
                 <ChannelMark
@@ -53,6 +50,8 @@ export function ChannelLinks({
                 />
               </span>
               <span className="channel-link-text">
+                {/* No `aria-label`: the link is named by the text a sighted
+                    visitor reads, so voice control can say it (ADR 0028). */}
                 <span className="channel-link-name">{channel.label}</span>
                 <span className="channel-link-handle">{channel.handle}</span>
               </span>

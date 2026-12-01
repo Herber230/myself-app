@@ -29,7 +29,7 @@ function renderChart(props: Partial<Parameters<typeof RadarChart>[0]> = {}) {
 describe('the radar chart', () => {
   it('is one named picture', () => {
     renderChart();
-    expect(screen.getByRole('img', { name: 'Tech radar' })).toBeTruthy();
+    expect(screen.getByRole('group', { name: 'Tech radar' })).toBeTruthy();
   });
 
   it('draws every ring, with its name', () => {

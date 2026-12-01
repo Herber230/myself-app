@@ -824,7 +824,9 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 1mm 5mm;
+    /* 2mm between wrapped rows keeps each link 24px from the next, the
+       spacing WCAG 2.5.8 asks of a target shorter than that (ADR 0028). */
+    gap: 2mm 5mm;
     margin-top: 2mm;
     padding: 0;
     color: var(--color-content-muted);
