@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.14.0](https://github.com/Herber230/myself-app/compare/v1.13.0...v1.14.0) (2026-12-01)
+
+### Features
+
+* site search, an accessibility gate, and entifix proven here before release ([#91](https://github.com/Herber230/myself-app/issues/91)) ([a3d51b1](https://github.com/Herber230/myself-app/commit/a3d51b1295751259193888096cf477d2dc02c162))
+
 ## [1.13.0](https://github.com/Herber230/myself-app/compare/v1.12.0...v1.13.0) (2026-11-24)
 
 ### Features
