@@ -146,27 +146,22 @@ The `layer:incubator` packages (`static-adapter`, `browser`, `react-controls`, u
 
 ## Working on entifix from here
 
-To see an unreleased entifix change in this site, run entifix's `dev-sync` from the entifix checkout, pointed at this one:
+An entifix change this site needs is proven here before entifix releases it, so a batch of work costs one release (ADR 0026). `@entifix/swap` runs the loop from this side:
 
 ```sh
-# from the entifix checkout; the path is this repository, relative to it
-ENTIFIX_CONSUMERS=$PWD/../../portfolio/myself-app pnpm nx run @entifix/source:dev-sync
+pnpm run entifix:checkout   # clone entifix into .entifix/ (gitignored) and install it
+pnpm run entifix:local      # build it, copy it over the installed release, rebuild on save
+pnpm run entifix:status     # the release, or what is synced and from which entifix commit
+pnpm run entifix:registry   # put the release back
 ```
 
-- **It copies, it does not link.** It builds every entifix package, rebuilds on save, and copies what each one publishes into this repository's installed copies under `node_modules/.pnpm`. A running `next dev` picks the change up a few seconds after the save.
-- **Manifests and lockfile never change.** The pinned versions stay in the `catalog:` of `pnpm-workspace.yaml`. A synced copy's version reads `<release>-dev.<timestamp>`, and its manifest carries an `entifixDevSync` marker.
+- **Branch entifix in `.entifix/`**, change it, and run this site's whole suite (`pnpm nx run-many -t lint,typecheck,test,build,e2e`) while `entifix:local` runs. Fix what it finds on the same entifix branch, then open one entifix pull request.
+- **It copies, it does not link.** Every entifix package is built and what it publishes is copied into this repository's installed copies under `node_modules/.pnpm`. A running `next dev` picks a save up a few seconds later. Manifests and the lockfile never change; a synced copy's version reads `<release>-dev.<timestamp>`.
+- **Nothing is committed on a synced copy.** The pre-commit hook runs `entifix-swap guard` and refuses; `ENTIFIX_DEV_SYNC_OK=1` lets a commit through on purpose. Nx's cache keys on `entifix-swap fingerprint`, so a synced build never shares a cache entry with the release.
 - **A new entifix dependency stops the sync**, because a copy cannot install it. Release entifix, bump the catalog, and run `pnpm install`.
-- **To put the release back:**
+- ⚠️ `pnpm install --force` is not a reset. Use `entifix:registry`.
 
-  ```sh
-  ENTIFIX_CONSUMERS=$PWD/../../portfolio/myself-app pnpm nx run @entifix/source:dev-sync-reset
-  ```
-
-  ⚠️ `pnpm install --force` is not a reset. With the manifests unchanged it reports "Already up to date" and leaves the synced copies in place.
-
-- `ENTIFIX_CONSUMERS` takes several paths, separated by `:`.
-
-When entifix releases, bump its version in the `catalog:` and add the new version to `minimumReleaseAgeExclude`. Otherwise pnpm 11 holds it back.
+When entifix releases, `entifix:registry`, bump every `@entifix/*` in the `catalog:` and add the new version to `minimumReleaseAgeExclude` (pnpm 11 holds a fresh one back), then run the suite again against the release.
 
 ## Deploying
 

@@ -9,15 +9,16 @@ packages:
 # through this catalog: the swap to a local entifix checkout is entifix's own
 # `dev-sync`, which never touches a manifest here.
 catalog:
-  '@entifix/business': 0.23.22
-  '@entifix/core': 0.23.22
-  '@entifix/docs': 0.23.22
-  '@entifix/i18n': 0.23.22
-  '@entifix/react-controls': 0.23.22
-  '@entifix/react-integration': 0.23.22
-  '@entifix/static': 0.23.22
-  '@entifix/style': 0.23.22
-  '@entifix/testing-unit': 0.23.22
+  '@entifix/business': 0.23.23
+  '@entifix/core': 0.23.23
+  '@entifix/docs': 0.23.23
+  '@entifix/i18n': 0.23.23
+  '@entifix/react-controls': 0.23.23
+  '@entifix/react-integration': 0.23.23
+  '@entifix/static': 0.23.23
+  '@entifix/style': 0.23.23
+  '@entifix/swap': 0.23.23
+  '@entifix/testing-unit': 0.23.23
   effect: 4.0.7
   next: 16.4.6
   react: 19.3.0
@@ -61,15 +62,16 @@ packageExtensions:
 # is released by the same author and adopted the day it ships, so its versions are
 # exempted one by one as the catalog moves.
 minimumReleaseAgeExclude:
-  - '@entifix/business@0.23.22'
-  - '@entifix/core@0.23.22'
-  - '@entifix/docs@0.23.22'
-  - '@entifix/i18n@0.23.22'
-  - '@entifix/react-controls@0.23.22'
-  - '@entifix/react-integration@0.23.22'
-  - '@entifix/style@0.23.22'
-  - '@entifix/static@0.23.22'
+  - '@entifix/business@0.23.23'
+  - '@entifix/core@0.23.23'
+  - '@entifix/docs@0.23.23'
+  - '@entifix/i18n@0.23.23'
+  - '@entifix/react-controls@0.23.23'
+  - '@entifix/react-integration@0.23.23'
+  - '@entifix/style@0.23.23'
+  - '@entifix/swap@0.23.23'
+  - '@entifix/static@0.23.23'
   # A dependency of `@entifix/testing-unit`, never imported directly. Held back
   # like any other version this young, and the install fails without it.
-  - '@entifix/transactions@0.23.22'
-  - '@entifix/testing-unit@0.23.22'
+  - '@entifix/transactions@0.23.23'
+  - '@entifix/testing-unit@0.23.23'

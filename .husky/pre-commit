@@ -2,6 +2,10 @@
 
 echo "┏━━━ husky: pre-commit ━━━━━━━━━━━━━━"
 
+# A commit built on an entifix copy synced from .entifix/ passes here and fails
+# in CI, which installs the release (ADR 0026). ENTIFIX_DEV_SYNC_OK=1 overrides.
+pnpm exec entifix-swap guard
+
 git fetch --all -p
 pnpm exec lint-staged --relative
 

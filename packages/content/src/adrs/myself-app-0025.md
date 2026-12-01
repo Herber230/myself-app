@@ -1,3 +1,5 @@
+- Revised: 2026-11-30 by [ADR 0026](/projects/myself-app/adr/0026/) — the `react-controls` patch is gone: entifix 0.23.23's `ThemeProvider` copies a choice only to a mounted preferences provider and ships no Effect (entifix#359)
+
 Supersedes, in part, [ADR 0010](/projects/myself-app/adr/0010/)
 (a localized member rides on `type: 'string'`, listed in `LOCALIZED_MEMBERS`)
 and [ADR 0018](/projects/myself-app/adr/0018/) (the static
@@ -46,11 +48,12 @@ to Effect 4, kept a theme in a cookie, and lowered its dropdowns to a
   through `LocaleRegister`; the UI passes `SITE_LOCALES` and the English
   default to `defineCatalogs` in every bundle. The site's `localize` keeps no
   fallback, where core's falls back to the default locale.
-- **A patch is a pinned, named exception.** `ThemeProvider` copies each choice
+- **A patch is a pinned, named exception.** `ThemeProvider` copied each choice
   to the UI-preferences port, whose default store imports Effect: every page
   would ship +104 KB gzipped. `patches/@entifix__react-controls@0.23.11.patch`
-  keeps the cookie only. It names its exact version, so the next bump fails
-  the install until someone decides whether entifix still needs it. A patch
+  kept the cookie only. It named its exact version, so the next bump failed
+  the install until someone decided whether entifix still needed it. entifix
+  0.23.23 fixed it upstream, and the patch went. A patch
   marking `@entifix/core` side-effect free was measured and dropped: 0.3 KB.
 - **The radar and the blog carry entifix's typed failures.** A repository's
   failures are built on Effect's `Schema`, which the static repository raises

@@ -318,11 +318,24 @@
     "status": "accepted",
     "date": "2026-11-24",
     "area": "data",
-    "revisions": 0,
+    "revisions": 1,
     "readWhen": "a record fails `next build` with `InvalidRecords`, a member should be translated, a data file carries a member or a record it should not, an entifix bump fails `pnpm install` on a patch, a page ships Effect it did not before, a header menu opens under the CV's toolbar, or code is about to move into entifix",
     "summary": "The metadata says what a record must hold.\nWhat the browser's copy carries is a view on the entity.\nThe static adapter keeps only composition.\nThe site declares its locales.\nA patch is a pinned, named exception.",
     "project": "myself-app",
     "supersedes": ["myself-app-0010"]
+  },
+  {
+    "id": "myself-app-0026",
+    "number": 26,
+    "title": "entifix is proven here before it is released",
+    "status": "accepted",
+    "date": "2026-11-30",
+    "area": "platform",
+    "revisions": 0,
+    "readWhen": "this site needs an entifix change, a commit is refused for \"unreleased entifix\", `.entifix/` appears in the tree, an entifix release is about to be cut for one fix, or a build against a local entifix seems to come from the cache",
+    "summary": "`@entifix/swap` is a dev dependency.\nThe pre-commit hook runs `entifix-swap guard`.\nNx keys every task on `entifix-swap fingerprint`.\nOne release per batch.",
+    "project": "myself-app",
+    "supersedes": []
   },
   {
     "id": "myself-app-0027",
