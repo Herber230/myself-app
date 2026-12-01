@@ -88,7 +88,11 @@ export function PostPageView({
         <Link href={blogPath} className={`${linkClassName} blog-back`}>
           {t('blogPage.back')}
         </Link>
-        <article className="blog-article">
+        <article
+          className="blog-article"
+          data-pagefind-body=""
+          data-pagefind-meta={`kind:${t('search.kinds.post')}`}
+        >
           <Stack gap="l">
             <PageHeader
               className="blog-article-header"

@@ -447,4 +447,26 @@ export const en = {
       warning: 'Warning',
     },
   },
+  /** Site search (ADR 0029): the bar's button and its dialog. */
+  search: {
+    label: 'Search',
+    /** The button's hint of its shortcuts. */
+    shortcut: 'Press / to search',
+    placeholder: 'Posts, projects, decisions, technologies',
+    close: 'Close search',
+    loading: 'Loading the index…',
+    failed: 'Search could not load. Try again later.',
+    prompt: 'Type to search the site.',
+    empty: 'Nothing matches “{{query}}”.',
+    /** With `{{n}}`: the dialog counts its own results. */
+    countOne: '{{n}} result',
+    countOther: '{{n}} results',
+    /** What each result is, beside its title. */
+    kinds: {
+      post: 'Post',
+      project: 'Project',
+      decision: 'Decision',
+      technology: 'Technology',
+    },
+  },
 } as const;

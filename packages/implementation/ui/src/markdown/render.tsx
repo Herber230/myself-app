@@ -79,7 +79,7 @@ export async function renderMarkdown(
     .use(rehypeSanitize, SCHEMA)
     .use(rehypeSlug)
     .use(rehypeShiki, {
-      themes: { light: 'github-light', dark: 'github-dark' },
+      themes: { light: 'github-light-default', dark: 'github-dark-default' },
       // Every theme's colours are CSS variables; `post-body.css` picks.
       defaultColor: false,
     });

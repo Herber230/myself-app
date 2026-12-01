@@ -21,35 +21,41 @@ import {
  * into ADR 0008 with the reason, or gets smaller.
  */
 const KB = 1024;
-/** Measured 178.6 KB on 2026-09-18, rounded up, plus 15 KB for the leaves. */
-const LANDING_SCRIPT_BUDGET = (179 + 15) * KB;
 /**
- * Measured 288.4 KB on 2026-11-24, rounded up, plus 10 KB of room. Since ADR
- * 0016 the filter runs entifix's `load` use case in the browser: +76 KB over
- * the 161.2 KB of filtering props (ADR 0014). entifix 0.23 added 39.3 KB to
- * the 249.1 KB of 2026-10-04 (ADR 0025): a repository's failures are typed
- * values built on Effect's `Schema`, and the static repository raises them.
+ * Every figure below was measured again on 2026-11-30, when entifix 0.23.23's
+ * `ThemeProvider` stopped shipping Effect (entifix#359, ADR 0025): about 44 KB
+ * left the radar and the blog, and the patch that kept it off the landing page
+ * and the CV went. Search's trigger (ADR 0029) joined every page at about
+ * 2 KB; its dialog arrives only when opened.
  */
-const RADAR_SCRIPT_BUDGET = (289 + 10) * KB;
+
+/** Measured 169.2 KB, rounded up, plus 15 KB for the leaves (ADR 0008). */
+const LANDING_SCRIPT_BUDGET = (170 + 15) * KB;
+/**
+ * Measured 244.0 KB, rounded up, plus 10 KB of room. Since ADR 0016 the
+ * filter runs entifix's `load` use case in the browser (ADR 0014), and since
+ * entifix 0.23 a repository's failures are typed values on Effect's `Schema`
+ * (ADR 0025): those are what this page pays over the landing page.
+ */
+const RADAR_SCRIPT_BUDGET = (244 + 10) * KB;
 /**
  * After the first filter: the same scripts, and `/data/technology.json`.
- * Measured 297.5 KB on 2026-11-24, rounded up, plus 10 KB of room.
+ * Measured 253.1 KB, rounded up, plus 10 KB of room.
  */
-const RADAR_FILTERED_BUDGET = (298 + 10) * KB;
+const RADAR_FILTERED_BUDGET = (254 + 10) * KB;
 /**
  * The blog's home, filtering as the radar does (ADR 0016, 0017). Measured
- * 286.7 KB on 2026-11-24, and 288.2 KB after the first filter with
- * `/data/post.json`, each rounded up, plus 10 KB of room: entifix 0.23's typed
- * failures added 39.1 KB to the 247.6 KB of 2026-10-04 (ADR 0025).
+ * 242.3 KB, and 243.8 KB after the first filter with `/data/post.json`, each
+ * rounded up, plus 10 KB of room.
  */
-const BLOG_SCRIPT_BUDGET = (287 + 10) * KB;
-const BLOG_FILTERED_BUDGET = (289 + 10) * KB;
+const BLOG_SCRIPT_BUDGET = (243 + 10) * KB;
+const BLOG_FILTERED_BUDGET = (244 + 10) * KB;
 
 /**
- * Measured 159.6 KB on 2026-09-25, rounded up, plus 10 KB of room: the
- * print button and the customizer's island (ADR 0015).
+ * Measured 172.0 KB, rounded up, plus 10 KB of room: the print button and the
+ * customizer's island (ADR 0015).
  */
-const CV_SCRIPT_BUDGET = (160 + 10) * KB;
+const CV_SCRIPT_BUDGET = (172 + 10) * KB;
 
 /**
  * Every script `path` loads until `ready` is attached, as text and as its
@@ -131,7 +137,7 @@ test("the radar's scripts stay within the budget, filtering through entifix", as
   const { loaded, total, afterInteraction } = await scriptsOf(
     page,
     '/en/tech-radar/',
-    each => each.getByRole('group', { name: 'Quadrant' }),
+    each => each.getByRole('group', { name: 'Quadrant', exact: true }),
     async each => {
       await each.getByRole('button', { name: 'Monorepo' }).click();
       await expect(

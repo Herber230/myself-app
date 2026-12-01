@@ -4,6 +4,10 @@ import Link from 'next/link';
 import { NavIcon } from '../../atoms/nav-icon/nav-icon.js';
 import { ActiveSection, KeepSection } from '../../client-controls.js';
 import { siteT } from '../../i18n/server.js';
+import {
+  SiteSearch,
+  SiteSearchMenuItem,
+} from '../../molecules/site-search/site-search.js';
 import { SiteThemeMenu } from '../../molecules/site-theme-menu/site-theme-menu.js';
 import {
   LANDING_SECTIONS,
@@ -28,7 +32,8 @@ const linkClass =
 
 /**
  * The site's one navigation bar (ADR 0011): the landing page's sections, with
- * a menu of the projects' pages (#77), the CV, the radar and the blog, a language switch that keeps the page, and the theme
+ * a menu of the projects' pages (#77), the CV, the radar and the blog, site
+ * search (ADR 0029), a language switch that keeps the page, and the theme
  * switcher.
  *
  * `path` is passed by each page rather than read from `usePathname`, so the nav
@@ -156,6 +161,20 @@ export function SiteNav({
           {links(true)}
         </nav>
         <div className="site-nav-tools">
+          <SiteSearch
+            copy={{
+              label: t('search.label'),
+              shortcut: t('search.shortcut'),
+              placeholder: t('search.placeholder'),
+              close: t('search.close'),
+              loading: t('search.loading'),
+              failed: t('search.failed'),
+              prompt: t('search.prompt'),
+              empty: t('search.empty', { query: '{{query}}' }),
+              countOne: t('search.countOne', { n: '{{n}}' }),
+              countOther: t('search.countOther', { n: '{{n}}' }),
+            }}
+          />
           <NavMenu
             label={t('language.label')}
             icon={<NavIcon name="globe" />}
@@ -206,6 +225,7 @@ export function SiteNav({
             chevron={false}
             className="nav-menu-sheet"
           >
+            <SiteSearchMenuItem label={t('search.label')} />
             <nav aria-label={t('landing.nav.label')}>{links(false)}</nav>
           </NavMenu>
         </div>

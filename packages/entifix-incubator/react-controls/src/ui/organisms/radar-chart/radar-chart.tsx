@@ -12,15 +12,16 @@
  * technology's page (#42), and names itself on hover.
  *
  * Given `onQuadrant`, the quadrant names become toggle buttons over the
- * picture's corners — beside the SVG, not in it, since a `role="img"` holds no
- * controls — so a page with scripting can filter from the chart itself. Given
+ * picture's corners — beside the SVG, not in it — so a page with scripting can
+ * filter from the chart itself. Given
  * `zoom`, one quadrant fills the picture, its blips twice the size.
  *
  * The picture is decorative in the accessibility sense: `RadarLegend` carries
  * the same blips as text, which is the keyboard and screen-reader path. So a
  * blip's link is for the pointer only: out of the tab order, and hidden from
- * assistive technology, which Chromium would otherwise expose even inside a
- * `role="img"`.
+ * assistive technology. The SVG is a labelled `group`, not an `img`: an image
+ * may hold nothing interactive, and a hidden link is still a link
+ * (axe's `nested-interactive`, ADR 0028).
  */
 import { BLIP_RADIUS } from './geometry.js';
 import type { Movement, PlacedBlip, RadarLayout } from './types.js';
@@ -96,7 +97,7 @@ export function RadarChart({
     >
       <svg
         viewBox={`${-extent - MARGIN} ${-extent - MARGIN} ${size} ${size}`}
-        role="img"
+        role="group"
         aria-label={label}
         className="block h-auto w-full"
       >

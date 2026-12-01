@@ -6,8 +6,8 @@
       "es": "Un caso de uso, dos repositorios: entifix en el navegador"
     },
     "summary": {
-      "en": "TODO(#70) How the radar and this blog filter through the same use case the build renders them with, and what it costs.",
-      "es": "TODO(#70) Cómo el radar y este blog filtran con el mismo caso de uso con el que el build los renderiza, y cuánto cuesta."
+      "en": "Why the radar and this blog filter in the browser with the same entifix use case the build renders them with, after a first measurement said no, and what it costs now.",
+      "es": "Por qué el radar y este blog filtran en el navegador con el mismo caso de uso de entifix con el que el build los renderiza, después de que una primera medición dijo que no, y cuánto cuesta ahora."
     },
     "publishedAt": "2026-09-27",
     "draft": true,
@@ -21,8 +21,8 @@
       "es": "Un sitio estático detrás de CloudFront, definido en Pulumi"
     },
     "summary": {
-      "en": "TODO(#70) A private bucket, a CDN and a certificate, previewed on every pull request and applied on merge.",
-      "es": "TODO(#70) Un bucket privado, una CDN y un certificado, previsualizados en cada pull request y aplicados al integrar."
+      "en": "A private bucket behind CloudFront, a function at the edge for what the website endpoint did for free, caching that never serves a stale page, and Pulumi previewed on every pull request.",
+      "es": "Un bucket privado detrás de CloudFront, una función en el borde para lo que el endpoint de sitio web hacía gratis, una caché que nunca sirve una página vieja, y Pulumi previsualizado en cada pull request."
     },
     "publishedAt": "2026-06-12",
     "updatedAt": "2026-09-20",
@@ -37,8 +37,8 @@
       "es": "Cobertura al cien, en la máquina que escribió el código"
     },
     "summary": {
-      "en": "TODO(#70) Why every spec runs with coverage on, and what a gate at 100% changes in how code gets written.",
-      "es": "TODO(#70) Por qué cada spec corre con cobertura, y qué cambia una puerta al 100% en cómo se escribe el código."
+      "en": "Every spec runs with coverage on and fails below 100%, on the machine that wrote the code. What the last 2% finds, and what it changes in how code gets written.",
+      "es": "Cada prueba corre con cobertura y falla por debajo de 100%, en la máquina que escribió el código. Lo que encuentra el último 2%, y lo que cambia en la forma de escribir código."
     },
     "publishedAt": "2025-11-03",
     "draft": true,
@@ -52,8 +52,8 @@
       "es": "Llevar entifix a Effect 4"
     },
     "summary": {
-      "en": "TODO(#70) A draft: what the migration would save in the browser.",
-      "es": "TODO(#70) Un borrador: lo que la migración ahorraría en el navegador."
+      "en": "A draft: entifix moved to Effect 4, and the browser's bill turned out to be less about the version than about which pages ship Effect at all.",
+      "es": "Un borrador: entifix pasó a Effect 4, y la cuenta del navegador resultó ser menos sobre la versión que sobre qué páginas llevan Effect."
     },
     "publishedAt": "2026-10-15",
     "draft": true,

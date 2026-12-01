@@ -21,9 +21,18 @@ export type DecisionParam =
 /** The fields a list of records may be ordered by, as the URL names them. */
 export const SORT_FIELDS = ['number', 'date', 'title', 'status'] as const;
 
-const sortingBy = (property: string, type: 'asc' | 'desc') => [
-  { 0: { property, type } },
-];
+/**
+ * Records share a date, a status and sometimes a title, so every other field
+ * breaks its ties by number, the same way: newest first means the highest
+ * number of the newest day first.
+ */
+const sortingBy = (property: string, type: 'asc' | 'desc') => {
+  const sorting: Record<number, { property: string; type: typeof type }> = {
+    0: { property, type },
+  };
+  if (property !== 'number') sorting[1] = { property: 'number', type };
+  return [sorting];
+};
 
 /** `number-asc`, `date-desc`…: every field, both ways. */
 const SORTINGS = Object.fromEntries(

@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { EntangledGhosts } from './entangled-ghosts.js';
 
 const ghost = (name: 'A' | 'B') =>
-  screen.getByRole('button', { name: `Look at Ghost ${name}` });
+  screen.getByRole('button', { name: new RegExp(`^Look at\\s*Ghost ${name}`) });
 
 /** Looks at a ghost, with the coin landing on the given side. */
 function look(name: 'A' | 'B', coin: number) {

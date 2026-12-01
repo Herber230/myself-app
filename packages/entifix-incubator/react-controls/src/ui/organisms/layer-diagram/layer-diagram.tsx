@@ -46,7 +46,7 @@ export interface LayerDiagramProps {
 }
 
 const BOX =
-  'cursor-pointer outline-none [&>rect]:fill-(--color-surface) [&>rect]:stroke-(--color-border) [&>rect]:[stroke-width:1.5] [&>rect]:transition-[stroke] hover:[&>rect]:stroke-(--color-primary) focus-visible:[&>rect]:stroke-(--color-primary) data-active:[&>rect]:stroke-(--color-primary) motion-reduce:[&>rect]:transition-none';
+  'cursor-pointer outline-none [&>rect]:fill-(--color-surface) [&>rect]:stroke-(--color-border) [&>rect]:[stroke-width:1.5] [&>rect]:transition-[stroke] hover:[&>rect]:stroke-(--color-primary) focus-visible:[&>rect]:stroke-(--color-primary) focus-visible:[&>rect]:[stroke-width:3] data-active:[&>rect]:stroke-(--color-primary) motion-reduce:[&>rect]:transition-none';
 
 const EDGE =
   'fill-none stroke-[color-mix(in_srgb,var(--color-content)_35%,transparent)] [stroke-width:1.5] transition-opacity duration-200 data-dim:opacity-[0.22] data-out:stroke-(--color-primary) data-out:[stroke-width:2.25] data-refused:stroke-(--color-danger) data-refused:[stroke-dasharray:6_5] motion-reduce:transition-none';

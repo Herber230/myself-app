@@ -24,7 +24,7 @@ describe('the "Beyond the code" page', () => {
     ).toEqual(['Motorcycles', 'Reading', 'Salsa']);
     expect(screen.getByText(/^Motorcycles have been a passion/)).toBeTruthy();
     expect(
-      screen.getByRole('link', { name: 'Instagram: herbercolop' }),
+      screen.getByRole('link', { name: /^Instagram\s*herbercolop/ }),
     ).toBeTruthy();
     // Rendering Markdown loads the highlighter, slow on a CI runner with
     // coverage on: as long as a project's page is given.

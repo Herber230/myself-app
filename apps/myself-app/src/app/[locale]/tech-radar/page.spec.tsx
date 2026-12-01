@@ -13,7 +13,7 @@ describe('the tech radar page', () => {
       screen.getByRole('heading', { level: 1, name: 'Radar tecnológico' }),
     ).toBeTruthy();
     expect(
-      screen.getByRole('img', { name: /^Radar tecnológico:/ }),
+      screen.getByRole('group', { name: /^Radar tecnológico:/ }),
     ).toBeTruthy();
     expect(screen.getAllByRole('listitem').length).toBeGreaterThan(0);
   });

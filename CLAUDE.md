@@ -6,16 +6,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Herber Colop's developer profile: a Next.js 16 app built as a **static export** (`output: 'export'`) on top of [entifix](https://github.com/r10c-technologies/entifix), served as plain files from a private S3 bucket behind CloudFront at `https://herbercolop.dev`, with the AWS side defined in Pulumi (`apps/infra`, ADR 0013). Four sections (home, CV, tech radar, blog), each in English and Spanish. The old Vite app survives only as the `legacy-vite` git tag, for reference.
 
-Content flows through entifix end to end (M1): JSON in `packages/content`, entities and use cases in `packages/domain`, read through entifix's ports (ADR 0024), an `@entifix/static` repository per entity, composed and validated by `packages/entifix-incubator/static-adapter`, wired by `packages/implementation/adapters` and read by the pages at build time; the UI is `packages/implementation/ui` (ADR 0019). Every value is written (#26) except the blog's first posts, placeholders until #70's are written; a placeholder must be marked `TODO(#<issue>)` and listed in `packages/implementation/adapters/src/server/pending-content.ts`, or the build fails. [`docs/DEVELOPING.md`](docs/DEVELOPING.md) walks through the workflows (adding a page, copy, styling, a package, working on entifix from here).
+Content flows through entifix end to end (M1): JSON in `packages/content`, entities and use cases in `packages/domain`, read through entifix's ports (ADR 0024), an `@entifix/static` repository per entity, composed and validated by `packages/entifix-incubator/static-adapter`, wired by `packages/implementation/adapters` and read by the pages at build time; the UI is `packages/implementation/ui` (ADR 0019). Every value is written (#26, #70); four posts wait as `draft: true` (shown only in `next dev`) for their author's review. A placeholder must be marked `TODO(#<issue>)` and listed in `packages/implementation/adapters/src/server/pending-content.ts`, or the build fails. [`docs/DEVELOPING.md`](docs/DEVELOPING.md) walks through the workflows (adding a page, copy, styling, a package, working on entifix from here).
 
 ## Commands
 
-Toolchain is pinned: Node 26.4, pnpm 11.9, Nx 23, TypeScript 6. Run everything through Nx from the repo root.
+Toolchain is pinned: Node 26.4, pnpm 11.9, Nx 24, TypeScript 6 (7 waits for its API, ADR 0027). Run everything through Nx from the repo root.
 
 ```sh
 pnpm install
 pnpm nx dev myself-app                          # next dev on http://localhost:3000
-pnpm nx build myself-app                        # static export -> apps/myself-app/out
+pnpm nx build myself-app                        # static export -> apps/myself-app/out, then its Pagefind index in out/pagefind (ADR 0029)
 pnpm nx serve-out myself-app                    # build, then serve out/ like S3 on http://localhost:3100
 pnpm nx pdf myself-app                          # build, then render each CV page (16: variant × mode × locale) to a PDF beside it in out/
 tools/update-cv-baselines.sh                    # the CV's visual baselines, rendered on Linux in Docker (skipped on macOS)
@@ -27,10 +27,12 @@ pnpm nx test myself-app -- src/site-url.spec.ts       # a single spec file
 pnpm nx test myself-app -- -t "a locale path"         # tests matching a name
 pnpm nx e2e myself-app-e2e                      # builds and renders the PDFs, then Playwright against out/ on :3200
 pnpm nx e2e myself-app-e2e -- -g "404"          # journeys matching a name
+pnpm nx e2e myself-app-e2e -- src/a11y.spec.ts  # the accessibility gate alone: axe on every page, keyboard, motion (ADR 0028)
 pnpm nx test @myself-app/implementation-ui      # also domain, implementation-adapters, entifix-incubator-*; content has no test target
 pnpm nx build @myself-app/domain                # SWC to dist; the app's build/test/typecheck run ^build first
 pnpm nx test @myself-app/conventions            # the repository's conventions (attribution, CI wiring, layer tags, ADR copies); uncached
 node tools/sync-adrs.mjs                        # copy docs/adr and @entifix/docs's records into the content; --check to verify
+pnpm run entifix:local                          # this site against a local entifix in .entifix/ (entifix:checkout first; entifix:registry puts the release back, ADR 0026)
 pnpm nx preview @myself-app/infra               # pulumi preview of the prod stack (AWS credentials + the Pulumi CLI)
 pnpm nx up @myself-app/infra                    # pulumi up; asks before applying
 NEXT_PUBLIC_SITE_URL=https://herbercolop.dev pnpm nx deploy myself-app   # build, PDFs, sync to the bucket, invalidate
@@ -77,6 +79,8 @@ Commits, PR descriptions and tracked files carry **no AI or tool attribution**: 
 - No `basePath`/`assetPrefix`. `images.unoptimized`.
 - `/` redirects with `<meta http-equiv="refresh">` in `app/(root)/page.tsx`, because no server can answer with a redirect.
 - **Two root layouts**: `app/(root)/layout.tsx` for `/` only, and `app/[locale]/layout.tsx` for everything else, so each page sets its own `<html lang>`. Because there is no single root layout, the export's `404.html` comes from `app/global-not-found.tsx`, which needs `experimental.globalNotFound` in `next.config.js`. Remove that flag and the build still succeeds but silently loses `404.html`.
+- Search (ADR 0029) is a Pagefind index the build writes beside the export, asked from the bar's dialog in the page's language. A page is indexed only if it marks its content `data-pagefind-body` with a localized `data-pagefind-meta="kind:…"` (posts, projects, decisions, technologies); the dialog imports `/pagefind/pagefind.js` on first open, never at load.
+- Every exported page is held to WCAG 2.2 AA by `a11y.spec.ts` (ADR 0028), with no baseline: name a control by its visible text (no `aria-label` that hides it), give every focusable a visible change on focus, and add a new layout to its `TEMPLATES`.
 - `tools/serve-static.mjs` (`serve-out`) behaves like CloudFront's viewer-request function (`apps/infra/src/viewer-request.js`): `path/` → `path/index.html`, `path` → 301 to `path/`. A route that works in `next dev` but not under `serve-out` is a bug in the route. Change one and the other with it.
 
 ### Locales (ADR 0005)
@@ -96,7 +100,7 @@ Commits, PR descriptions and tracked files carry **no AI or tool attribution**: 
 - **Never import the `@entifix/react-controls` main barrel** (~541 KB) **or `./preferences`** (pulls Effect into the client); lint fails on both. Tailwind v4 does not scan `node_modules`, so `global.css` has an `@source` for each `dist` whose classes it must see (entifix's primitives, the incubator's controls, the UI); without one their classes produce no CSS and nothing errors.
 - ⚠️ **A server component never imports a `'use client'` control from `@entifix/react-controls/primitives`**: it takes it from the UI's `src/client-controls.ts`, which crosses into the client graph. Through the barrel from a server component, every client module the barrel re-exports lands on the page (`ThemeSwitcher`, `ConfirmDialog`… ~45 KB gzipped); `budget.spec.ts` fails on it. A client component may import the barrel directly.
 - **Keep `experimental.optimizePackageImports`** for `@entifix/react-controls`, `@entifix/core`, the incubator's controls and the UI in `next.config.js`. entifix declares no `sideEffects`, and without it a single primitive ships the whole barrel and Effect (~300 KB gzipped instead of ~200 KB).
-- The theme is set before first paint by the inline `ThemeScript` (stored choice, else `DEFAULT_THEME`, blue — ADR 0011), in every root layout's `<head>`. `themes.css` applies blue and dark on screen only, so paper is always light. A chosen theme is a cookie (`THEME_COOKIE`), not `localStorage`, and a first visit stores nothing. `ThemeProvider` adopts the stored choice after mount without reflecting the default first, and `SiteThemeMenu` renders only after hydration. ⚠️ `ThemeProvider` is patched (`patches/@entifix__react-controls@<version>.patch`, ADR 0025): unpatched it copies each choice to the UI-preferences port and ships Effect on every page (+104 KB); a bump fails `pnpm install` until the patch is remade or dropped. `theme.spec.ts` (e2e) records every `data-theme` write and fails on a flash.
+- The theme is set before first paint by the inline `ThemeScript` (stored choice, else `DEFAULT_THEME`, blue — ADR 0011), in every root layout's `<head>`. `themes.css` applies blue and dark on screen only, so paper is always light. A chosen theme is a cookie (`THEME_COOKIE`), not `localStorage`, and a first visit stores nothing. `ThemeProvider` adopts the stored choice after mount without reflecting the default first, and `SiteThemeMenu` renders only after hydration. `ThemeProvider` ships no Effect since entifix 0.23.23, which removed the patch ADR 0025 kept. `theme.spec.ts` (e2e) records every `data-theme` write and fails on a flash.
 - Stacking follows entifix's z scale (`--z-dropdown` < `--z-sticky` < `--z-overlay`): sticky page parts (the CV's toolbar, the outline) sit at `--z-sticky`, and the header one step above, so its menus open over them. A new `z-index` takes a token, not a number.
 
 ### Packages (ADR 0002–0004, 0010, 0016, 0018, 0019, 0024)

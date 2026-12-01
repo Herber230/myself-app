@@ -403,4 +403,23 @@ export const es = {
       warning: 'Advertencia',
     },
   },
+  /** Búsqueda del sitio (ADR 0029). */
+  search: {
+    label: 'Buscar',
+    shortcut: 'Pulsa / para buscar',
+    placeholder: 'Artículos, proyectos, decisiones, tecnologías',
+    close: 'Cerrar la búsqueda',
+    loading: 'Cargando el índice…',
+    failed: 'La búsqueda no pudo cargarse. Inténtalo más tarde.',
+    prompt: 'Escribe para buscar en el sitio.',
+    empty: 'Nada coincide con «{{query}}».',
+    countOne: '{{n}} resultado',
+    countOther: '{{n}} resultados',
+    kinds: {
+      post: 'Artículo',
+      project: 'Proyecto',
+      decision: 'Decisión',
+      technology: 'Tecnología',
+    },
+  },
 } as const satisfies CatalogShape<typeof en>;

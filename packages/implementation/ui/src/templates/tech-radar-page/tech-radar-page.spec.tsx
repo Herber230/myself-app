@@ -40,7 +40,7 @@ describe('the tech radar page', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'Tech radar' }),
     ).toBeTruthy();
-    expect(screen.getByRole('img', { name: /radar/i })).toBeTruthy();
+    expect(screen.getByRole('group', { name: /^Tech radar:/ })).toBeTruthy();
     const area = screen.getByRole('group', { name: 'Area' });
     // Sorted by name in the reader's language.
     const names = within(area)

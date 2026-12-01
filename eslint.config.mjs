@@ -107,6 +107,8 @@ export default [
       '**/out',
       '**/vite.config.*.timestamp*',
       '**/vitest.config.*.timestamp*',
+      // A local entifix clone (`pnpm run entifix:checkout`), not this code.
+      '.entifix/**',
     ],
   },
   {

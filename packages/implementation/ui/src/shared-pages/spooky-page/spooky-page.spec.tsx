@@ -67,7 +67,7 @@ describe('the Spooky page', () => {
   it('holds the demo, the backdrop and the closing night scene', () => {
     const { container } = render(<SpookyPageView />);
     expect(
-      screen.getByRole('button', { name: 'Look at Ghost A' }),
+      screen.getByRole('button', { name: /^Look at\s*Ghost A/ }),
     ).toBeTruthy();
     expect(container.querySelector('.spooky-parallax')).not.toBeNull();
     expect(container.querySelector('.spooky-scene')).not.toBeNull();

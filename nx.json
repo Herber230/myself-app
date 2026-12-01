@@ -10,7 +10,9 @@
       "!{projectRoot}/vitest.config.[cm]?[jt]s",
       "!{projectRoot}/vitest.setup.[jt]s"
     ],
-    "sharedGlobals": []
+    "sharedGlobals": [
+      { "runtime": "node_modules/.bin/entifix-swap fingerprint" }
+    ]
   },
   "plugins": [
     {

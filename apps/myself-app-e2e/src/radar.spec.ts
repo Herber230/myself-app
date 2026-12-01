@@ -1,5 +1,8 @@
 import { expect, type Page, test } from '@playwright/test';
 
+/** The chart, by the label it carries in either locale. */
+const RADAR = /^(Tech radar|Radar tecnológico):/;
+
 /**
  * The radar as the export writes it. The geometry is covered by unit tests;
  * what only a browser can answer is that the picture is in the HTML, that it
@@ -29,9 +32,9 @@ for (const { locale, legend, ring } of LOCALES) {
   }) => {
     await page.goto(`/${locale}/tech-radar/`);
 
-    const radar = page.getByRole('img');
+    const radar = page.getByRole('group', { name: RADAR });
     await expect(radar).toBeVisible();
-    await expect(radar).toHaveAttribute('aria-label', /radar/i);
+    await expect(radar).toHaveAttribute('aria-label', RADAR);
 
     await openList(page);
     await expect(
@@ -55,7 +58,7 @@ test('the radar needs no JavaScript', async ({ browser }) => {
   const page = await context.newPage();
   await page.goto('/en/tech-radar/');
 
-  await expect(page.getByRole('img')).toBeVisible();
+  await expect(page.getByRole('group', { name: RADAR })).toBeVisible();
   await expect(
     page.getByRole('link', { name: 'Trunk-based development' }),
   ).toBeVisible();
@@ -172,10 +175,10 @@ test.describe('on a phone', () => {
     await expect(quadrants).toHaveCount(4);
     for (const quadrant of await quadrants.all())
       await expect(quadrant).not.toHaveAttribute('open');
-    await expect(page.getByRole('img')).toBeHidden();
+    await expect(page.getByRole('group', { name: RADAR })).toBeHidden();
 
     await page.getByRole('radio', { name: 'Chart' }).click();
-    await expect(page.getByRole('img')).toBeVisible();
+    await expect(page.getByRole('group', { name: RADAR })).toBeVisible();
     await expect(
       page.getByRole('heading', {
         level: 2,

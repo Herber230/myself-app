@@ -30,10 +30,6 @@ export function channelLinksOf(
       url: channel.url,
       label,
       handle: channel.displayName,
-      name: t('landing.contact.link', {
-        channel: label,
-        handle: channel.displayName,
-      }),
     };
   });
 }

@@ -70,14 +70,10 @@ describe('the "Beyond the code" teaser', () => {
   it('links the personal channels, each named by network and handle', async () => {
     await teaserOf('es');
     const list = screen.getByRole('list', { name: 'Encuéntrame también en' });
-    expect(
-      within(list)
-        .getAllByRole('link')
-        .map(link => link.getAttribute('aria-label')),
-    ).toEqual([
-      'Instagram: herbercolop',
-      'Facebook: HerberColop',
-      'Goodreads: Herber Colop',
+    expect(within(list).getAllByRole('link')).toEqual([
+      within(list).getByRole('link', { name: /^Instagram\s*herbercolop$/ }),
+      within(list).getByRole('link', { name: /^Facebook\s*HerberColop$/ }),
+      within(list).getByRole('link', { name: /^Goodreads\s*Herber Colop$/ }),
     ]);
   });
 

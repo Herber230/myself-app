@@ -143,7 +143,13 @@ export function ProjectPageView({
   return (
     <>
       <SiteNav locale={locale} path={`/projects/${id}`} />
-      <Center as="main" gutters className="project-page py-2xl">
+      <Center
+        as="main"
+        gutters
+        className="project-page py-2xl"
+        data-pagefind-body=""
+        data-pagefind-meta={`kind:${t('search.kinds.project')}`}
+      >
         <Stack gap="2xl">
           <PageHeader
             className="project-page-header"
