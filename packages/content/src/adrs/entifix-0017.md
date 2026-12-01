@@ -1,3 +1,5 @@
+- Revised: 2026-11-30 — a flow past its commit point waits an open breaker out on a durable clock and is dispatched again; nothing resumed it before (#356, ADR 0016)
+
 ## Context
 
 Nothing in entifix isolates a failing dependency. The only in-process retry was
@@ -66,7 +68,11 @@ and a paused gauge per queue.
   [ADR 0016](/projects/entifix/adr/0016/) wraps
   every Activity call in the breaker, the bulkhead and the budget, so a flow
   before its commit point fails fast and compensates, and a flow after it
-  suspends rather than hammering a dependency that is down.
+  suspends rather than hammering a dependency that is down: it waits on a
+  durable clock and is dispatched again, and the breaker, read lazily, lets
+  that call through as a half-open probe once its wait in open has passed. The
+  breaker has no timer or transition hook, so a flow is woken by its own clock,
+  never by the breaker.
 - The engines are per process. A fleet-wide breaker would need shared state and
   a store on the hot path; per-process state converges within a window and
   costs nothing.

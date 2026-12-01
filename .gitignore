@@ -51,3 +51,7 @@ vitest.config.*.timestamp*
 
 # Original photos: only their resized copies under public/ are committed
 /apps/myself-app/public/images/
+
+# A local entifix clone for the swap kit (pnpm run entifix:checkout)
+/.entifix/
+.vitest
