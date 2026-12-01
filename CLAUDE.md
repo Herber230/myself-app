@@ -10,12 +10,12 @@ Content flows through entifix end to end (M1): JSON in `packages/content`, entit
 
 ## Commands
 
-Toolchain is pinned: Node 26.4, pnpm 11.9, Nx 23, TypeScript 6. Run everything through Nx from the repo root.
+Toolchain is pinned: Node 26.4, pnpm 11.9, Nx 24, TypeScript 6 (7 waits for its API, ADR 0027). Run everything through Nx from the repo root.
 
 ```sh
 pnpm install
 pnpm nx dev myself-app                          # next dev on http://localhost:3000
-pnpm nx build myself-app                        # static export -> apps/myself-app/out
+pnpm nx build myself-app                        # static export -> apps/myself-app/out, then its Pagefind index in out/pagefind (ADR 0029)
 pnpm nx serve-out myself-app                    # build, then serve out/ like S3 on http://localhost:3100
 pnpm nx pdf myself-app                          # build, then render each CV page (16: variant × mode × locale) to a PDF beside it in out/
 tools/update-cv-baselines.sh                    # the CV's visual baselines, rendered on Linux in Docker (skipped on macOS)
@@ -27,6 +27,7 @@ pnpm nx test myself-app -- src/site-url.spec.ts       # a single spec file
 pnpm nx test myself-app -- -t "a locale path"         # tests matching a name
 pnpm nx e2e myself-app-e2e                      # builds and renders the PDFs, then Playwright against out/ on :3200
 pnpm nx e2e myself-app-e2e -- -g "404"          # journeys matching a name
+pnpm nx e2e myself-app-e2e -- src/a11y.spec.ts  # the accessibility gate alone: axe on every page, keyboard, motion (ADR 0028)
 pnpm nx test @myself-app/implementation-ui      # also domain, implementation-adapters, entifix-incubator-*; content has no test target
 pnpm nx build @myself-app/domain                # SWC to dist; the app's build/test/typecheck run ^build first
 pnpm nx test @myself-app/conventions            # the repository's conventions (attribution, CI wiring, layer tags, ADR copies); uncached
@@ -77,6 +78,8 @@ Commits, PR descriptions and tracked files carry **no AI or tool attribution**: 
 - No `basePath`/`assetPrefix`. `images.unoptimized`.
 - `/` redirects with `<meta http-equiv="refresh">` in `app/(root)/page.tsx`, because no server can answer with a redirect.
 - **Two root layouts**: `app/(root)/layout.tsx` for `/` only, and `app/[locale]/layout.tsx` for everything else, so each page sets its own `<html lang>`. Because there is no single root layout, the export's `404.html` comes from `app/global-not-found.tsx`, which needs `experimental.globalNotFound` in `next.config.js`. Remove that flag and the build still succeeds but silently loses `404.html`.
+- Search (ADR 0029) is a Pagefind index the build writes beside the export, asked from the bar's dialog in the page's language. A page is indexed only if it marks its content `data-pagefind-body` with a localized `data-pagefind-meta="kind:…"` (posts, projects, decisions, technologies); the dialog imports `/pagefind/pagefind.js` on first open, never at load.
+- Every exported page is held to WCAG 2.2 AA by `a11y.spec.ts` (ADR 0028), with no baseline: name a control by its visible text (no `aria-label` that hides it), give every focusable a visible change on focus, and add a new layout to its `TEMPLATES`.
 - `tools/serve-static.mjs` (`serve-out`) behaves like CloudFront's viewer-request function (`apps/infra/src/viewer-request.js`): `path/` → `path/index.html`, `path` → 301 to `path/`. A route that works in `next dev` but not under `serve-out` is a bug in the route. Change one and the other with it.
 
 ### Locales (ADR 0005)

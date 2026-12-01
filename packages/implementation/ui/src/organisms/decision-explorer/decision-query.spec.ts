@@ -46,10 +46,18 @@ describe('the decision records’ query', () => {
     ).toEqual([{ property: 'revisions', operator: 'gt', value: 0 }]);
   });
 
-  it('orders by the sort chosen', () => {
+  it('orders by the sort chosen, breaking ties by number the same way', () => {
     expect(
       query.request(query.parse('?sort=title-desc'), undefined).sorting,
-    ).toEqual([{ 0: { property: 'title', type: 'desc' } }]);
+    ).toEqual([
+      {
+        0: { property: 'title', type: 'desc' },
+        1: { property: 'number', type: 'desc' },
+      },
+    ]);
+    expect(
+      query.request(query.parse('?sort=number-desc'), undefined).sorting,
+    ).toEqual([{ 0: { property: 'number', type: 'desc' } }]);
   });
 });
 

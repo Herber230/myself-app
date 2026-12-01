@@ -2,6 +2,7 @@
 - Revised: 2026-09-23 by [ADR 0011](/projects/myself-app/adr/0011/) — the theme control is a menu, not entifix's switcher; the landing page's scripts measured again with #29
 - Revised: 2026-09-25 — a project's technology links to its radar legend entry, `/<locale>/tech-radar/#tech-<id>` (#30); #39 adopts the shape rather than choosing it
 - Revised: 2026-09-30 by [ADR 0020](/projects/myself-app/adr/0020/) — the entifix section is gone: entifix has its own page, reached from the projects cards and the nav's projects menu (#77)
+- Revised: 2026-11-30 by [ADR 0029](/projects/myself-app/adr/0029/) — every script budget measured again: the landing page is 169.2 KB with search's trigger in the bar, held at 185 KB; Effect left the theme upstream (entifix#359)
 
 ## Context
 
@@ -97,6 +98,10 @@ tracking, the language switch's fragment and the dropdowns all shipped. It is
 smaller than the baseline because entifix's `ThemeSwitcher`, and the Headless UI
 radio group it brought, left the page for the site's own theme menu (ADR 0011).
 The budget stays at 194 KB.
+
+Measured again on 2026-11-30: 169.2 KB over 10 scripts, with search's trigger
+in the bar (ADR 0029) and no Effect in the theme (entifix#359). The budget is
+185 KB: that figure rounded up, plus the same 15 KB.
 
 ## The sections
 

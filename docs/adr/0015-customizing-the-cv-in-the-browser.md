@@ -4,6 +4,7 @@
 - Date: 2026-09-25
 - Area: ui
 - Read when: a customized CV flashes its hidden parts on load, loses a choice on reload, in print or after switching reading, or the customizer is about to query content in the browser
+- Revised: 2026-11-30 by [ADR 0029](0029-search-is-a-static-index.md) — the CV's scripts measured again with search's trigger in the bar: 172.0 KB, held at 182 KB
 
 Decides #38, which [ADR 0012](0012-the-cv-as-a-paper-sheet.md) deferred.
 Stays within [ADR 0003](0003-build-time-pages-and-browser-queries.md): no
@@ -53,7 +54,7 @@ PDFs and the ATS pages are what search engines, parsers and phones get.
 ## Consequences
 
 - The CV page ships a client island. Its scripts are held to a budget in
-  `budget.spec.ts`: 159.6 KB measured, 170 KB allowed.
+  `budget.spec.ts`: 172.0 KB measured on 2026-11-30, 182 KB allowed.
 - Hiding only removes content, so a customized sheet still fits one A4 page
   (ADR 0012) without a check of its own.
 - A browser without scripting gets the full sheet and no controls: the same

@@ -58,7 +58,13 @@ export function DecisionPageView({
   return (
     <>
       <SiteNav locale={locale} path={`/projects/${projectId}/adr/${number}`} />
-      <Center as="main" gutters className="decision-page py-2xl">
+      <Center
+        as="main"
+        gutters
+        className="decision-page py-2xl"
+        data-pagefind-body=""
+        data-pagefind-meta={`kind:${t('search.kinds.decision')}`}
+      >
         <Stack gap="l">
           <PageHeader
             className="decision-page-header"

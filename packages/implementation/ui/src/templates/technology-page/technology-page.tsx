@@ -44,7 +44,13 @@ export function TechnologyPageView({
   return (
     <>
       <SiteNav locale={locale} path={`/tech-radar/${id}`} />
-      <Center as="main" gutters className="py-2xl">
+      <Center
+        as="main"
+        gutters
+        className="py-2xl"
+        data-pagefind-body=""
+        data-pagefind-meta={`kind:${t('search.kinds.technology')}`}
+      >
         <Card>
           <Stack gap="l">
             <PageHeader

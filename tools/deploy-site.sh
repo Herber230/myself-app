@@ -20,7 +20,7 @@ IMMUTABLE='public, max-age=31536000, immutable'
 REVALIDATE='public, max-age=0, s-maxage=31536000, must-revalidate'
 
 # An empty or half-written export must never reach the `--delete` below.
-for required in index.html 404.html sitemap.xml _next/static; do
+for required in index.html 404.html sitemap.xml _next/static pagefind/pagefind.js; do
   if [[ ! -e "$out/$required" ]]; then
     echo "deploy-site: $out/$required is missing; build the export first." >&2
     exit 1
