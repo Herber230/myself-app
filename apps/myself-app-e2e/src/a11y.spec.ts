@@ -75,6 +75,7 @@ const TEMPLATES = [
   '/en/beyond-code/',
   '/for/spooky/',
   '/for/spooky/one-month/',
+  '/for/spooky/two-months/',
   '/missing/',
 ];
 
