@@ -7,35 +7,35 @@ settings:
 catalogs:
   default:
     '@entifix/business':
-      specifier: 0.23.23
-      version: 0.23.23
+      specifier: 0.24.4
+      version: 0.24.4
     '@entifix/core':
-      specifier: 0.23.23
-      version: 0.23.23
+      specifier: 0.24.4
+      version: 0.24.4
     '@entifix/docs':
-      specifier: 0.23.23
-      version: 0.23.23
+      specifier: 0.24.4
+      version: 0.24.4
     '@entifix/i18n':
-      specifier: 0.23.23
-      version: 0.23.23
+      specifier: 0.24.4
+      version: 0.24.4
     '@entifix/react-controls':
-      specifier: 0.23.23
-      version: 0.23.23
+      specifier: 0.24.4
+      version: 0.24.4
     '@entifix/react-integration':
-      specifier: 0.23.23
-      version: 0.23.23
+      specifier: 0.24.4
+      version: 0.24.4
     '@entifix/static':
-      specifier: 0.23.23
-      version: 0.23.23
+      specifier: 0.24.4
+      version: 0.24.4
     '@entifix/style':
-      specifier: 0.23.23
-      version: 0.23.23
+      specifier: 0.24.4
+      version: 0.24.4
     '@entifix/swap':
-      specifier: 0.23.23
-      version: 0.23.23
+      specifier: 0.24.4
+      version: 0.24.4
     '@entifix/testing-unit':
-      specifier: 0.23.23
-      version: 0.23.23
+      specifier: 0.24.4
+      version: 0.24.4
     effect:
       specifier: 4.0.7
       version: 4.0.7
@@ -69,10 +69,10 @@ importers:
         version: 21.2.3(nx@24.1.0(@swc-node/register@1.12.1(@swc/core@1.16.2(@swc/helpers@0.5.23))(@swc/types@0.1.28)(typescript@6.0.3))(@swc/core@1.16.2(@swc/helpers@0.5.23))(typescript@6.0.3))
       '@entifix/docs':
         specifier: 'catalog:'
-        version: 0.23.23
+        version: 0.24.4
       '@entifix/swap':
         specifier: 'catalog:'
-        version: 0.23.23
+        version: 0.24.4
       '@eslint/js':
         specifier: 10.0.1
         version: 10.0.1(eslint@10.11.0(jiti@2.7.0))
@@ -249,19 +249,19 @@ importers:
     dependencies:
       '@entifix/business':
         specifier: 'catalog:'
-        version: 0.23.23(effect@4.0.7)
+        version: 0.24.4(effect@4.0.7)
       '@entifix/core':
         specifier: 'catalog:'
-        version: 0.23.23(effect@4.0.7)
+        version: 0.24.4(effect@4.0.7)
       '@entifix/i18n':
         specifier: 'catalog:'
-        version: 0.23.23(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3))
+        version: 0.24.4(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3))
       '@entifix/react-controls':
         specifier: 'catalog:'
-        version: 0.23.23(@entifix/i18n@0.23.23(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3)))(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react-i18next@17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react@19.3.0)
+        version: 0.24.4(@entifix/i18n@0.24.4(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3)))(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react-i18next@17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react@19.3.0)
       '@entifix/style':
         specifier: 'catalog:'
-        version: 0.23.23
+        version: 0.24.4
       '@fontsource-variable/inter':
         specifier: 5.3.0
         version: 5.3.0
@@ -368,10 +368,10 @@ importers:
     dependencies:
       '@entifix/business':
         specifier: 'catalog:'
-        version: 0.23.23(effect@4.0.7)
+        version: 0.24.4(effect@4.0.7)
       '@entifix/core':
         specifier: 'catalog:'
-        version: 0.23.23(effect@4.0.7)
+        version: 0.24.4(effect@4.0.7)
       '@swc/helpers':
         specifier: 0.5.23
         version: 0.5.23
@@ -387,16 +387,16 @@ importers:
     dependencies:
       '@entifix/business':
         specifier: 'catalog:'
-        version: 0.23.23(effect@4.0.7)
+        version: 0.24.4(effect@4.0.7)
       '@entifix/core':
         specifier: 'catalog:'
-        version: 0.23.23(effect@4.0.7)
+        version: 0.24.4(effect@4.0.7)
       '@entifix/react-integration':
         specifier: 'catalog:'
-        version: 0.23.23(@tanstack/react-form@1.33.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(@tanstack/react-query@5.104.1(react@19.3.0))(effect@4.0.7)(react@19.3.0)
+        version: 0.24.4(@tanstack/react-form@1.33.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(@tanstack/react-query@5.104.1(react@19.3.0))(effect@4.0.7)(react@19.3.0)
       '@entifix/static':
         specifier: 'catalog:'
-        version: 0.23.23(effect@4.0.7)
+        version: 0.24.4(effect@4.0.7)
       '@swc/helpers':
         specifier: 0.5.23
         version: 0.5.23
@@ -415,7 +415,7 @@ importers:
     dependencies:
       '@entifix/react-controls':
         specifier: 'catalog:'
-        version: 0.23.23(@entifix/i18n@0.23.23(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3)))(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react-i18next@17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react@19.3.0)
+        version: 0.24.4(@entifix/i18n@0.24.4(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3)))(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react-i18next@17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react@19.3.0)
       '@swc/helpers':
         specifier: 0.5.23
         version: 0.5.23
@@ -431,13 +431,13 @@ importers:
     dependencies:
       '@entifix/business':
         specifier: 'catalog:'
-        version: 0.23.23(effect@4.0.7)
+        version: 0.24.4(effect@4.0.7)
       '@entifix/core':
         specifier: 'catalog:'
-        version: 0.23.23(effect@4.0.7)
+        version: 0.24.4(effect@4.0.7)
       '@entifix/static':
         specifier: 'catalog:'
-        version: 0.23.23(effect@4.0.7)
+        version: 0.24.4(effect@4.0.7)
       '@swc/helpers':
         specifier: 0.5.23
         version: 0.5.23
@@ -450,16 +450,16 @@ importers:
         version: 4.0.7(effect@4.0.7)(vitest@5.0.1)
       '@entifix/testing-unit':
         specifier: 'catalog:'
-        version: 0.23.23(@entifix/react-controls@0.23.23(@entifix/i18n@0.23.23(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3)))(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react-i18next@17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react@19.3.0))(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(effect@4.0.7)(react@19.3.0)(vitest@5.0.1)
+        version: 0.24.4(@entifix/react-controls@0.24.4(@entifix/i18n@0.24.4(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3)))(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react-i18next@17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react@19.3.0))(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(effect@4.0.7)(react@19.3.0)(vitest@5.0.1)
 
   packages/implementation/adapters:
     dependencies:
       '@entifix/core':
         specifier: 'catalog:'
-        version: 0.23.23(effect@4.0.7)
+        version: 0.24.4(effect@4.0.7)
       '@entifix/react-integration':
         specifier: 'catalog:'
-        version: 0.23.23(@tanstack/react-form@1.33.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(@tanstack/react-query@5.104.1(react@19.3.0))(effect@4.0.7)(react@19.3.0)
+        version: 0.24.4(@tanstack/react-form@1.33.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(@tanstack/react-query@5.104.1(react@19.3.0))(effect@4.0.7)(react@19.3.0)
       '@myself-app/content':
         specifier: workspace:*
         version: link:../../content
@@ -480,16 +480,16 @@ importers:
     dependencies:
       '@entifix/core':
         specifier: 'catalog:'
-        version: 0.23.23(effect@4.0.7)
+        version: 0.24.4(effect@4.0.7)
       '@entifix/i18n':
         specifier: 'catalog:'
-        version: 0.23.23(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3))
+        version: 0.24.4(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3))
       '@entifix/react-controls':
         specifier: 'catalog:'
-        version: 0.23.23(@entifix/i18n@0.23.23(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3)))(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react-i18next@17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react@19.3.0)
+        version: 0.24.4(@entifix/i18n@0.24.4(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3)))(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react-i18next@17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react@19.3.0)
       '@entifix/react-integration':
         specifier: 'catalog:'
-        version: 0.23.23(@tanstack/react-form@1.33.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(@tanstack/react-query@5.104.1(react@19.3.0))(effect@4.0.7)(react@19.3.0)
+        version: 0.24.4(@tanstack/react-form@1.33.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(@tanstack/react-query@5.104.1(react@19.3.0))(effect@4.0.7)(react@19.3.0)
       '@myself-app/domain':
         specifier: workspace:*
         version: link:../../domain
@@ -547,7 +547,7 @@ importers:
     devDependencies:
       '@entifix/style':
         specifier: 'catalog:'
-        version: 0.23.23
+        version: 0.24.4
       '@fontsource/inter':
         specifier: 5.3.0
         version: 5.3.0
@@ -1384,28 +1384,28 @@ packages:
   '@emnapi/wasi-threads@1.2.3':
     resolution: {integrity: sha512-ELEBe8PsLvvJ6QMr0zLt8ffvOHW/dc1m3CEzNMg7aJUv3bMaoDtw2TXyDAwkYBuroxxuHEwhRTLJSe5sya547g==}
 
-  '@entifix/business@0.23.23':
-    resolution: {integrity: sha512-HRugH8WupqrCHSZLTBJBxdPS3x9v+aDHfSDZfD5qLE3/hNYUMQE6beXDvgrqth2IlvTI+tYcrh6fbUbsJgecRQ==}
+  '@entifix/business@0.24.4':
+    resolution: {integrity: sha512-Bu6xOsCps34jRFBMnr3gl0Gn9A7jI6/Ihy5wdyLfcb1MMeEG0lNBPk2Wffau6niFqmdfgBjkLuOeB+6bvlMKpQ==}
     peerDependencies:
       effect: ^4.0.7
 
-  '@entifix/core@0.23.23':
-    resolution: {integrity: sha512-UI2OFbudebnhIa9vAbXvjNq0vwZ6SdZyJXMXIV2SfLDrJAcSTbKKnCuJHjuFMGdtsAYNo/d920t2gA9TE8l5Gg==}
+  '@entifix/core@0.24.4':
+    resolution: {integrity: sha512-g8eKXYpiIVnqpp+7MSWHe4XiB1fRHhsea3Oy1SRNcRL8Ps7Z0fU/CDpmp1M5z1h/oDpgQrpKJ5GuOGTNEk2QwQ==}
     peerDependencies:
       effect: ^4.0.7
 
-  '@entifix/docs@0.23.23':
-    resolution: {integrity: sha512-INo5rgChBlGkQ3SwEQanR0lezxsQbuG0+gkatADI3Y/0S/7nDjCpPRWUvcGx5k8Fn9m6mm2qBO0C+DXEEfht9g==}
+  '@entifix/docs@0.24.4':
+    resolution: {integrity: sha512-Kai3KGyTGL5fuCX5uk7zVOdU0+zaiLTHypBhXq1v2/CGsITqceO75TLlW2B8JgNhe9mDSSBb1d3JK0pR207XRg==}
 
-  '@entifix/i18n@0.23.23':
-    resolution: {integrity: sha512-iq7FkqXgbmJ5Kwr5j2fqh4D8OMwKmnIunbv04avgM3C2PPbHX/Alf5wpF38Gze26U4T/q1vjvvPcAPoXW3QyLw==}
+  '@entifix/i18n@0.24.4':
+    resolution: {integrity: sha512-/8d1uGNUf+sllnfFdH50t9EdrrYVGcdLltXEDbWCU7hmvTUBkzUzWH+urZPwQ9FXp2u4f/yKfem5a2o6Um08tQ==}
     peerDependencies:
       i18next: '>=26 <28'
 
-  '@entifix/react-controls@0.23.23':
-    resolution: {integrity: sha512-peKs+WAsrmzL3lOuXgXhNKui6J6SsDV+PnPNtrdf2OHAqGbj2h49YTB3Ji9RbVv1AFJf4cGNpZ7+si6zxJok0A==}
+  '@entifix/react-controls@0.24.4':
+    resolution: {integrity: sha512-n5UvKWXJkuGKiGTYHRCjusifkkd9i2vYO8Z3WhTN7WZEoHkWoDi2FFG88cL5iCpIyMPzJlNuLHFOxop31ZHV/Q==}
     peerDependencies:
-      '@entifix/i18n': 0.23.23
+      '@entifix/i18n': 0.24.4
       effect: ^4.0.7
       i18next: '>=26 <28'
       react: '>=19 <20'
@@ -1418,30 +1418,30 @@ packages:
       react-i18next:
         optional: true
 
-  '@entifix/react-integration@0.23.23':
-    resolution: {integrity: sha512-Tn+rsHG7KNHU9qo/AoJk/n22zrmPjDXHmkBtb1utn5UT394Lm45Wg9+FiSiZ1eTqzrLZoWCm4I/i98A5k1Wd5Q==}
+  '@entifix/react-integration@0.24.4':
+    resolution: {integrity: sha512-unPJzqD7NB5sEdUVVtW9hYFF+wV0nXSJU9AvdVHv1ksrbCTB/15M2oGrcIlwtHJHaPG6S7V0X4fUVF9ouPzTSQ==}
     peerDependencies:
       '@tanstack/react-form': '>=1.33 <2'
       '@tanstack/react-query': '>=5.101 <6'
       effect: ^4.0.7
       react: '>=19 <20'
 
-  '@entifix/static@0.23.23':
-    resolution: {integrity: sha512-43X8pRRniypGVqDBNB/qA66RGTkx29z2ZwSmRf16mxzxxkXhXpLpip5ptdcL1M4X5etdgEnoCdFVQDwYsd82Zg==}
+  '@entifix/static@0.24.4':
+    resolution: {integrity: sha512-HIho2QDQJPnNKTqgP70yIi1LdzG9A7s0Lmpq61aCRy9pJ1NrGvB1Yo76dgsw2vI6hTExnMy1/KH4XFW3WYYaYA==}
     peerDependencies:
       effect: ^4.0.7
 
-  '@entifix/style@0.23.23':
-    resolution: {integrity: sha512-3RSzd+G/p7hFJVeLabYK1lRU08J5OjYV19/LQ9jczr2M/r8DSyqIDgFFr+GyeyyAsmoTDJX/lqfpbFWuigA/Mw==}
+  '@entifix/style@0.24.4':
+    resolution: {integrity: sha512-YmFAsufcjRGuEH6x9jbov6EzerkYWgopyxwSXuoM7ceReSnh/loLfoy+p6IgxVLofInpKi93VKMF3ncWmQZWSA==}
 
-  '@entifix/swap@0.23.23':
-    resolution: {integrity: sha512-/ZU60hc2VMXLdbbbPM1iGb/iUiOZZ20M4mzns2nm7SnD0LxDnYhb9acMlxn5TtperqN44ZMYWzoqoBlTyLzvEw==}
+  '@entifix/swap@0.24.4':
+    resolution: {integrity: sha512-TdUk8Yn7u4UW+Js9LNvPmj4yTVYXFkv6OGVCDONmrB6uRkpbdknGCdZKK93NU/XvZpfTj9oHnJSi3usgJQRgEA==}
     hasBin: true
 
-  '@entifix/testing-unit@0.23.23':
-    resolution: {integrity: sha512-HTiI1p5r7tyw4XCwQTgUXXGBKAwGDcqxg8xsq86sq1dcadqhE0NirKJWlPqaaNuOaUb+cwsFqdcU9soQde5jOQ==}
+  '@entifix/testing-unit@0.24.4':
+    resolution: {integrity: sha512-TEmC33V+1Bm8wXmHJugYaz2C9XZCxN2RXiyTVV9y0ebtRV4he6Hi8C6gcXzmr9vy+gtiUH7SC8POrGlyITImJg==}
     peerDependencies:
-      '@entifix/react-controls': 0.23.23
+      '@entifix/react-controls': 0.24.4
       '@testing-library/react': '*'
       '@testing-library/user-event': '*'
       effect: ^4.0.7
@@ -1462,8 +1462,8 @@ packages:
       vitest:
         optional: true
 
-  '@entifix/transactions@0.23.23':
-    resolution: {integrity: sha512-z1ML0+tZ23M2+pxfkZJ2CBCWb+cWLqol80LuVbp0RlN5ct4CMreffH4cdYP5Y2ZgXSeMf/oJCothIbkp8BDOoA==}
+  '@entifix/transactions@0.24.4':
+    resolution: {integrity: sha512-nzTI2ViKT9DUHTVgIUW6xdEC5QcYzIENK0wAWOZOdV2uuX/3bPpO4XpQ7Anr2qEE1wPNMQmMbeTkrYPwHRtHWw==}
     peerDependencies:
       effect: ^4.0.7
 
@@ -9438,82 +9438,82 @@ snapshots:
     dependencies:
       tslib: 2.8.1
 
-  '@entifix/business@0.23.23(effect@4.0.7)':
+  '@entifix/business@0.24.4(effect@4.0.7)':
     dependencies:
-      '@entifix/core': 0.23.23(effect@4.0.7)
+      '@entifix/core': 0.24.4(effect@4.0.7)
       '@swc/helpers': 0.5.23
       effect: 4.0.7
 
-  '@entifix/core@0.23.23(effect@4.0.7)':
+  '@entifix/core@0.24.4(effect@4.0.7)':
     dependencies:
       '@swc/helpers': 0.5.23
       effect: 4.0.7
 
-  '@entifix/docs@0.23.23': {}
+  '@entifix/docs@0.24.4': {}
 
-  '@entifix/i18n@0.23.23(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3))':
+  '@entifix/i18n@0.24.4(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3))':
     dependencies:
-      '@entifix/core': 0.23.23(effect@4.0.7)
+      '@entifix/core': 0.24.4(effect@4.0.7)
       '@swc/helpers': 0.5.23
       i18next: 26.4.2(typescript@6.0.3)
     transitivePeerDependencies:
       - effect
 
-  '@entifix/react-controls@0.23.23(@entifix/i18n@0.23.23(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3)))(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react-i18next@17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react@19.3.0)':
+  '@entifix/react-controls@0.24.4(@entifix/i18n@0.24.4(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3)))(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react-i18next@17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react@19.3.0)':
     dependencies:
-      '@entifix/core': 0.23.23(effect@4.0.7)
+      '@entifix/core': 0.24.4(effect@4.0.7)
       '@headlessui/react': 2.2.10(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       class-variance-authority: 0.7.1
       effect: 4.0.7
       idb: 8.0.4
       react: 19.3.0
     optionalDependencies:
-      '@entifix/i18n': 0.23.23(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3))
+      '@entifix/i18n': 0.24.4(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3))
       i18next: 26.4.2(typescript@6.0.3)
       react-i18next: 17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
     transitivePeerDependencies:
       - react-dom
 
-  '@entifix/react-integration@0.23.23(@tanstack/react-form@1.33.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(@tanstack/react-query@5.104.1(react@19.3.0))(effect@4.0.7)(react@19.3.0)':
+  '@entifix/react-integration@0.24.4(@tanstack/react-form@1.33.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(@tanstack/react-query@5.104.1(react@19.3.0))(effect@4.0.7)(react@19.3.0)':
     dependencies:
-      '@entifix/business': 0.23.23(effect@4.0.7)
-      '@entifix/core': 0.23.23(effect@4.0.7)
-      '@entifix/transactions': 0.23.23(effect@4.0.7)
+      '@entifix/business': 0.24.4(effect@4.0.7)
+      '@entifix/core': 0.24.4(effect@4.0.7)
+      '@entifix/transactions': 0.24.4(effect@4.0.7)
       '@tanstack/react-form': 1.33.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@tanstack/react-query': 5.104.1(react@19.3.0)
       effect: 4.0.7
       react: 19.3.0
 
-  '@entifix/static@0.23.23(effect@4.0.7)':
+  '@entifix/static@0.24.4(effect@4.0.7)':
     dependencies:
-      '@entifix/business': 0.23.23(effect@4.0.7)
-      '@entifix/core': 0.23.23(effect@4.0.7)
+      '@entifix/business': 0.24.4(effect@4.0.7)
+      '@entifix/core': 0.24.4(effect@4.0.7)
       '@swc/helpers': 0.5.23
       effect: 4.0.7
 
-  '@entifix/style@0.23.23':
+  '@entifix/style@0.24.4':
     dependencies:
       '@swc/helpers': 0.5.23
 
-  '@entifix/swap@0.23.23': {}
+  '@entifix/swap@0.24.4': {}
 
-  '@entifix/testing-unit@0.23.23(@entifix/react-controls@0.23.23(@entifix/i18n@0.23.23(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3)))(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react-i18next@17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react@19.3.0))(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(effect@4.0.7)(react@19.3.0)(vitest@5.0.1)':
+  '@entifix/testing-unit@0.24.4(@entifix/react-controls@0.24.4(@entifix/i18n@0.24.4(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3)))(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react-i18next@17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react@19.3.0))(@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(effect@4.0.7)(react@19.3.0)(vitest@5.0.1)':
     dependencies:
-      '@entifix/business': 0.23.23(effect@4.0.7)
-      '@entifix/core': 0.23.23(effect@4.0.7)
-      '@entifix/transactions': 0.23.23(effect@4.0.7)
+      '@entifix/business': 0.24.4(effect@4.0.7)
+      '@entifix/core': 0.24.4(effect@4.0.7)
+      '@entifix/transactions': 0.24.4(effect@4.0.7)
       '@swc/helpers': 0.5.23
       effect: 4.0.7
     optionalDependencies:
-      '@entifix/react-controls': 0.23.23(@entifix/i18n@0.23.23(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3)))(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react-i18next@17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react@19.3.0)
+      '@entifix/react-controls': 0.24.4(@entifix/i18n@0.24.4(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3)))(effect@4.0.7)(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react-i18next@17.0.15(i18next@26.4.2(typescript@6.0.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3))(react@19.3.0)
       '@testing-library/react': 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       react: 19.3.0
       vitest: 5.0.1(@opentelemetry/api@1.9.1)(@types/node@26.6.2)(@vitest/coverage-v8@5.0.1)(jsdom@30.1.1)(vite@8.3.0(@types/node@26.6.2)(jiti@2.7.0)(less@4.5.1)(sass-embedded@1.104.1)(sass@1.104.1)(terser@5.51.2)(yaml@2.9.1))
 
-  '@entifix/transactions@0.23.23(effect@4.0.7)':
+  '@entifix/transactions@0.24.4(effect@4.0.7)':
     dependencies:
-      '@entifix/business': 0.23.23(effect@4.0.7)
-      '@entifix/core': 0.23.23(effect@4.0.7)
+      '@entifix/business': 0.24.4(effect@4.0.7)
+      '@entifix/core': 0.24.4(effect@4.0.7)
       '@swc/helpers': 0.5.23
       effect: 4.0.7
 
