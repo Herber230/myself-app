@@ -3,6 +3,11 @@
 - Revised: 2026-11-04 — a step may be guarded on a wait's outcome, a wait's timeout answers an outcome or strands the flow, and `signalCorrelated` resolves the wait from the correlation and the outcomes it declares
 - Revised: 2026-11-04 — slip grammar 2: a wait past the commit point announces `flow.waiting`, so a caller whose write landed at the pivot is not held pending while the flow waits days for someone else; grammar-1 flows finish under grammar 1
 - Revised: 2026-11-30 — slip grammar 3: a step that fails past the commit point rolls forward on a durable clock and strands when its bound is spent. As first written, `SuspendOnFailure` and `suspendedRetrySchedule` were said to resume it; neither ever ran (the option was provided to the step rather than read from the workflow, and a detached start never reads the schedule), so a suspended flow stayed suspended with nothing to wake it (#356)
+- Revised: 2026-12-02 — slip grammar 4: before and at the commit point, a step whose call failed for a technical reason is asked again under its own key until its participant answers, and the walk goes on from that answer; an undoing that fails that way is tried again on a durable clock before the flow stops `failed`. Until then a lost answer was treated as nothing done: a claim's write stayed behind, and a pivot that landed would have been compensated — found by r10c's live pass killing a participant mid-flow
+- Revised: 2026-12-02 — a flow's ending (`flow.stranded`, `flow.failed`) is announced at the version past every step's, as `flow.completed` always was; it shared its step's ordinal with the `flow.suspended` or `flow.waiting` before it, so a projection keeping the newest version read a stranded flow as suspended forever
+- Revised: 2026-12-03 — a participant finishes a keyed write whose caller went away and remembers its answer (`requireIdempotencyKey`), so the resolve replays it; interrupted with its caller, it left the key in flight until it expired, and a runner killed mid-claim had every resolve told `idempotencyKeyInFlight` until the step's bound was spent — found by r10c's live pass killing a runner mid-adjustment
+- Revised: 2026-12-04 — slip grammar 5: a step no call of which can have left this process (an open breaker, a full bulkhead, a refused connection) is not in doubt, and what ran before it is undone; grammar 4 stopped such a flow `failed` and left its claim held — found by r10c's live pass killing the refund's participant under a counter return (r10c #824)
+- Revised: 2026-12-04 — a compensated flow's `flow.failed` says so (`compensated: true`), so a projection of the bus can tell a flow that left nothing behind from one stopped half-way; both had read `failed` to every reader but the engine's own status store — found by r10c's live pass
 
 ## Context
 
@@ -68,6 +73,47 @@ the slip, branching on `slipVersion` — not one workflow per flow:
   undoes only the calls that succeeded. The walk is explicit rather than
   `Workflow.withCompensation`, because a failing undoing has to stop the flow
   `failed` at that step, and a finalizer cannot say which step it was.
+- **Doubt is resolved before anything is undone** (grammar 4). A call that
+  failed for a technical reason — a timeout, a participant gone mid-call — may
+  have landed with its answer lost; undoing what ran before it would then
+  leave its write behind, and a pivot that landed would be rolled back with
+  the money taken. So before and at the commit point such a step is
+  dispatched again, after a `DurableClock` of `resumeAfterMs`
+  (`resolve:<step>#<n>`), as `<step>:action#<n>` under the same participant
+  idempotency key, until it answers: a participant that did it replays its
+  answer, and the walk goes on from it as if it had come the first time. A
+  refusal is compensated as any refusal is. When `stepBoundMs` is spent with
+  no answer, the flow stops `failed` at that step, undoing nothing, for a
+  person to look at. An undoing that fails for a technical reason is tried
+  again the same way (`undo:<step>#<n>`, `<step>:compensation#<n>`), so a
+  participant away for a moment does not leave its write behind; only a
+  refusal, a defect or a spent bound stops the flow `failed`. A participant's
+  action therefore has to be idempotent on its key, which every step already
+  was, and has to finish a call whose caller died: the service shell's
+  `requireIdempotencyKey` runs a claimed request to its answer detached from
+  the connection, so the dispatch after a runner's death replays what the
+  dead runner's call did instead of being told it is still in flight. Grammars 1 to 3 keep the walk their flows were journaled under.
+- **A call that never left is not in doubt** (grammar 5). Grammar 4 treated
+  every technical failure as a possible landing, so a pivot whose participant
+  was simply down — its port refusing connections, its breaker open — stopped
+  the flow `failed` with what ran before it still standing: a claim nothing
+  would ever release. Yet some failures prove the participant never saw the
+  request. An open breaker or a full bulkhead refused it in this process, and
+  the HTTP participant client answers `Unavailable({ sent: false })` when the
+  socket error comes before a byte is written (`ECONNREFUSED`, `ENOTFOUND`,
+  `EAI_AGAIN`, `ENETUNREACH`, `EHOSTUNREACH`, or a URL or body that could not
+  be built); `neverSent` in `@entifix/transactions` names the three. Inside
+  one step, an attempt that failed any other way, or that a bound cut off on
+  the wire, marks the step as possibly reached, and its last failure is then
+  reported as a plain `unavailable`; the resolve loop keeps the same mark
+  across dispatches. A step none of whose calls was ever sent is undone as a
+  refusal would be — what ran before it compensated, the flow `compensated` —
+  and only one that may have landed stops the flow in doubt. A compensated
+  flow is still announced as `flow.failed`, since its caller's write did not
+  happen and the failure says why, and the event carries `compensated: true`
+  so a reader that only hears the bus can say the flow left nothing behind. A step's own
+  bound ending is a timeout, never unsent, since an attempt was on the wire
+  or about to be.
 - **After the commit point** the flow rolls forward, never back, and it does
   so inside the walk rather than through the engine's suspension (grammar 3).
   A technical failure — a breaker open, a bulkhead full, a timeout, a
