@@ -1,0 +1,1106 @@
+/*
+ * `/for/spooky/two-months/`'s own look: a night drive, asphalt and lane
+ * yellow, each stop under a sky of its own. Imported by that page alone, and
+ * every rule sits under `.two-months-page` (or the body that holds it), so
+ * nothing here reaches the site. The palette is fixed: a shared page follows
+ * no site theme.
+ */
+
+body:has(.two-months-page) {
+  background: #12161d;
+  overflow: hidden;
+}
+
+.two-months-page {
+  --two-asphalt: #12161d;
+  --two-kerb: #222a36;
+  --two-edge: #46536a;
+  --two-ink: #ffffff;
+  --two-muted: #ced6e2;
+  --two-lane: #ffcf3f;
+  --two-tail: #ff4b3e;
+  --two-paint: #f7f8fa;
+  --two-black: #15171b;
+  --two-spring: cubic-bezier(0.3, 1.6, 0.5, 1);
+
+  position: fixed;
+  inset: 0;
+  overflow: hidden auto;
+  color: var(--two-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-step-0);
+  line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.two-months-page :where(h1, h2, p) {
+  margin: 0;
+}
+
+.two-months-page button {
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.two-months-page button:focus-visible {
+  outline: 3px solid var(--two-lane);
+  outline-offset: 3px;
+}
+
+.two-months-page h1:focus {
+  outline: none;
+}
+
+/* — A line's entrance: `--at` is when — */
+
+.two-months-page .two-in {
+  animation: two-rise 0.8s ease both;
+  animation-delay: var(--at, 0s);
+}
+
+.two-months-page .two-button {
+  padding: 0.9rem 1.7rem;
+  border: 0;
+  border-radius: 0.8rem;
+  background: var(--two-lane);
+  color: var(--two-black);
+  font-size: var(--text-step-1);
+  font-weight: 800;
+}
+
+.two-months-page .two-button:active {
+  scale: 0.96;
+}
+
+.two-months-page .two-button-quiet {
+  align-self: start;
+  background: transparent;
+  border: 2px solid var(--two-edge);
+  color: var(--two-ink);
+  font-size: var(--text-step-0);
+  font-weight: 700;
+}
+
+/* — The drawings' colours — */
+
+.two-months-page .two-paint {
+  fill: var(--two-paint);
+  stroke: #aab3c0;
+  stroke-width: 1;
+}
+
+.two-months-page :is(.two-black, .two-tire) {
+  fill: var(--two-black);
+}
+
+.two-months-page .two-tire {
+  stroke: #39404b;
+  stroke-width: 1;
+}
+
+.two-months-page .two-glass {
+  fill: #2b3646;
+  stroke: var(--two-black);
+  stroke-width: 2;
+}
+
+.two-months-page .two-pillar {
+  stroke: var(--two-paint);
+  stroke-width: 6;
+}
+
+.two-months-page .two-stripe-edge {
+  fill: none;
+  stroke: var(--two-black);
+  stroke-width: 3.5;
+}
+
+.two-months-page .two-crease {
+  fill: none;
+  stroke: #b4bcc8;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.two-months-page .two-rim {
+  fill: #23272e;
+  stroke: #4c5462;
+  stroke-width: 1.5;
+}
+
+.two-months-page .two-spoke {
+  stroke: #6b7484;
+  stroke-width: 2;
+}
+
+.two-months-page .two-spoke-hub {
+  fill: #6b7484;
+}
+
+.two-months-page .two-headlight {
+  fill: #fff3c4;
+  stroke: var(--two-black);
+  stroke-width: 1.5;
+}
+
+.two-months-page .two-taillight {
+  fill: var(--two-tail);
+}
+
+.two-months-page .two-beam {
+  fill: #fff3c4;
+  opacity: 0.22;
+}
+
+.two-months-page .two-ghost-body {
+  fill: #f6f3ff;
+}
+
+.two-months-page [data-who='her'] .two-ghost-body {
+  fill: #ffe9f1;
+}
+
+.two-months-page [data-face='yuck'] .two-ghost-body {
+  fill: #dcefc4;
+}
+
+.two-months-page .two-eye {
+  fill: #1b1530;
+}
+
+.two-months-page .two-line {
+  fill: none;
+  stroke: #1b1530;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.two-months-page .two-blush {
+  fill: #ff9fc2;
+  opacity: 0.75;
+}
+
+.two-months-page .two-love,
+.two-months-page .two-tongue {
+  fill: #f0447c;
+}
+
+.two-months-page .two-sweat {
+  fill: #58b7ff;
+}
+
+.two-months-page .two-star {
+  fill: var(--two-lane);
+}
+
+.two-months-page .two-cap {
+  fill: #2f6bd8;
+}
+
+.two-months-page .two-f-red {
+  fill: #ef4b43;
+}
+.two-months-page .two-f-yellow {
+  fill: var(--two-lane);
+}
+.two-months-page .two-f-blue {
+  fill: #4fb3ff;
+}
+.two-months-page .two-f-pink {
+  fill: #ff5fa0;
+}
+.two-months-page .two-f-white {
+  fill: #ffffff;
+}
+.two-months-page .two-f-cream {
+  fill: #fff0cf;
+}
+.two-months-page .two-f-brown {
+  fill: #8a5432;
+}
+.two-months-page .two-f-brick {
+  fill: #7a3b2e;
+}
+.two-months-page .two-f-glow {
+  fill: #ffd98a;
+}
+.two-months-page .two-f-dark {
+  fill: #171a22;
+}
+.two-months-page .two-f-steel {
+  fill: #5b6b80;
+}
+.two-months-page .two-f-mirror {
+  fill: #c4d6e6;
+}
+.two-months-page .two-f-matcha {
+  fill: #a5cf5c;
+}
+.two-months-page .two-f-leaf {
+  fill: #3f9a55;
+}
+.two-months-page .two-f-leaf-soft {
+  fill: #cde59a;
+}
+.two-months-page .two-f-pine {
+  fill: #1f6b46;
+}
+.two-months-page .two-f-ginger {
+  fill: #c27a3d;
+}
+.two-months-page .two-f-sea {
+  fill: #1c8fa8;
+}
+.two-months-page .two-f-sand {
+  fill: #f3d59b;
+}
+.two-months-page .two-f-plum {
+  fill: #6b1f4a;
+}
+.two-months-page .two-f-violet {
+  fill: #9a7bff;
+}
+
+.two-months-page :is(.two-steam, .two-wave, .two-handle, .two-pole) {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.two-months-page .two-handle {
+  stroke: #fff0cf;
+  stroke-width: 4;
+}
+
+.two-months-page .two-screen {
+  fill: #f4ead2;
+  animation: two-flicker 1.4s steps(2) infinite;
+}
+
+.two-months-page .two-count {
+  fill: none;
+  stroke: #a3967a;
+  stroke-width: 2;
+}
+
+.two-months-page .two-sun {
+  fill: #ffdc73;
+}
+
+.two-months-page .two-spot {
+  fill: #ffe9b0;
+  opacity: 0.35;
+}
+
+.two-months-page .two-question {
+  fill: var(--two-lane);
+  font-size: 110px;
+  font-weight: 900;
+}
+
+.two-months-page .two-note {
+  fill: #ffffff;
+  animation: two-bob 1.6s ease-in-out infinite;
+}
+
+.two-months-page .two-note-late {
+  animation-delay: -0.8s;
+}
+
+.two-months-page .two-beams {
+  opacity: 0.45;
+  animation: two-pulse 0.5s ease-in-out infinite alternate;
+}
+
+.two-months-page .two-speaker {
+  fill: #59616f;
+}
+
+.two-months-page .two-hand {
+  fill: #0b0d12;
+}
+
+.two-months-page .two-hands {
+  animation: two-bob 0.5s ease-in-out infinite;
+}
+
+.two-months-page .two-bulb {
+  animation: two-pulse 0.9s ease-in-out infinite alternate;
+}
+
+.two-months-page .two-bulb:nth-of-type(odd) {
+  animation-delay: -0.9s;
+}
+
+.two-months-page .two-kernel {
+  animation: two-bob 0.9s ease-in-out infinite;
+}
+
+/* — The opening — */
+
+.two-months-page .two-intro {
+  position: relative;
+  isolation: isolate;
+  min-block-size: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  gap: 1rem;
+  padding: calc(env(safe-area-inset-top) + 2.5rem) 1.25rem
+    calc(env(safe-area-inset-bottom) + 2rem);
+  text-align: center;
+}
+
+.two-months-page .two-lane {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: max(0px, 50% - 11rem);
+  z-index: -1;
+  border-inline: 3px solid #39444f;
+  background: repeating-linear-gradient(
+      var(--two-lane) 0 40px,
+      transparent 40px 80px
+    )
+    50% 0 / 6px 100% repeat-y;
+  background-size: 6px 80px;
+  mask-image: linear-gradient(transparent 38%, #000 62%);
+  animation: two-lane 0.6s linear infinite;
+}
+
+.two-months-page .two-intro-title {
+  max-inline-size: 20rem;
+  font-size: clamp(1.8rem, 1.5rem + 1.6vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.two-months-page .two-intro-title span {
+  display: inline-block;
+}
+
+.two-months-page .two-you {
+  color: var(--two-lane);
+}
+
+.two-months-page .two-intro-car {
+  align-self: center;
+  block-size: min(46svh, 24rem);
+  max-inline-size: 100%;
+  filter: drop-shadow(0 12px 18px rgb(0 0 0 / 0.6));
+  animation:
+    two-arrive 1.3s cubic-bezier(0.2, 0.8, 0.3, 1) both,
+    two-steer 5s ease-in-out infinite 1.3s;
+}
+
+.two-months-page .two-intro .two-button {
+  animation: two-invite 1.6s ease-in-out infinite 2.5s;
+}
+
+/* — The game — */
+
+.two-months-page .two-game {
+  min-block-size: 100%;
+  max-inline-size: 32rem;
+  margin-inline: auto;
+  display: grid;
+  grid-template-rows: auto minmax(11rem, 1fr) auto auto;
+}
+
+.two-months-page .two-top {
+  padding: calc(env(safe-area-inset-top) + 0.9rem) 1rem 0.5rem;
+}
+
+.two-months-page .two-route {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  block-size: 1.5rem;
+  padding-inline: 0.25rem;
+  background: repeating-linear-gradient(
+      90deg,
+      var(--two-edge) 0 10px,
+      transparent 10px 18px
+    )
+    0 50% / 100% 3px no-repeat;
+}
+
+.two-months-page .two-lamp {
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+  border-radius: 50%;
+  border: 3px solid var(--two-edge);
+  background: var(--two-asphalt);
+  box-shadow: 0 0 0 4px var(--two-asphalt);
+  transition: background 0.3s 1s;
+}
+
+.two-months-page .two-lamp[data-last] {
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
+  border-color: #ff5fa0;
+}
+
+.two-months-page .two-lamp[data-on] {
+  background: var(--two-lane);
+  border-color: var(--two-lane);
+  animation: two-lit 0.6s var(--two-spring) both 1s;
+}
+
+.two-months-page .two-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.two-months-page .two-progress {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.two-months-page .two-sound {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin-inline-end: -0.5rem;
+  padding: 0.65rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--two-muted);
+}
+
+.two-months-page .two-sound svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* — The scene: one sky per stop — */
+
+.two-months-page .two-scene {
+  --sky: #24476b;
+
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(rgb(6 10 20 / 0.55), transparent 75%), var(--sky);
+  transition: background-color 1.1s ease;
+}
+
+.two-months-page .two-scene[data-stop='coffee'] {
+  --sky: #d9824a;
+}
+.two-months-page .two-scene[data-stop='movies'] {
+  --sky: #59233a;
+}
+.two-months-page .two-scene[data-stop='gym'] {
+  --sky: #3e7ea6;
+}
+.two-months-page .two-scene[data-stop='matcha'] {
+  --sky: #7fb069;
+}
+.two-months-page .two-scene[data-stop='tree'] {
+  --sky: #2b5d75;
+}
+.two-months-page .two-scene[data-stop='beach'] {
+  --sky: #ff9a62;
+}
+.two-months-page .two-scene[data-stop='mystery'] {
+  --sky: #3d1838;
+}
+.two-months-page .two-scene[data-stop='concert'] {
+  --sky: #2a1a63;
+}
+
+.two-months-page .two-scene > svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.two-months-page .two-scene > svg {
+  overflow: visible;
+}
+
+.two-months-page .two-ice {
+  fill: rgb(255 255 255 / 0.45);
+}
+
+.two-months-page .two-jam {
+  fill: #3a465b;
+}
+
+.two-months-page .two-stars {
+  stroke: #ffffff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+.two-months-page .two-hills {
+  fill: rgb(8 14 26 / 0.35);
+}
+
+.two-months-page .two-pavement {
+  fill: #8b93a1;
+}
+
+.two-months-page .two-road {
+  fill: #2a303a;
+}
+
+.two-months-page .two-dashes {
+  stroke: var(--two-lane);
+  stroke-width: 4;
+  stroke-dasharray: 34 26;
+}
+
+.two-months-page .two-dashes[data-driving] {
+  animation: two-dashes 1.1s cubic-bezier(0.3, 0.2, 0.3, 1);
+}
+
+.two-months-page .two-stop {
+  animation: two-come 1.1s cubic-bezier(0.3, 0.2, 0.3, 1) both;
+}
+
+.two-months-page .two-stop[data-leaving] {
+  animation: two-leave 0.8s ease-in both;
+}
+
+/* The ghosts ride in the car, then hop out once it has stopped. */
+.two-months-page .two-pair {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: two-pop 0.6s var(--two-spring) both 1.1s;
+}
+
+.two-months-page .two-drive[data-driving] .two-riders {
+  animation: two-vanish 0.2s linear both 1.1s;
+}
+
+.two-months-page .two-drive[data-driving] .two-wheel {
+  animation: two-spin 1.1s cubic-bezier(0.3, 0.2, 0.3, 1);
+}
+
+.two-months-page .two-drive {
+  animation: two-idle 0.5s ease-in-out infinite alternate;
+}
+
+.two-months-page .two-drive .two-beam {
+  opacity: 0;
+}
+
+.two-months-page .two-drive[data-driving] .two-beam {
+  animation: two-beam 1.4s ease both;
+}
+
+.two-months-page .two-honk[data-honked] {
+  animation: two-honk 0.45s ease;
+}
+
+.two-months-page .two-honk[data-honked] .two-beam {
+  animation: two-flash 0.45s steps(2) 2;
+}
+
+.two-months-page .two-hop {
+  animation: two-bob 1.5s ease-in-out infinite;
+}
+
+.two-months-page .two-hop-late {
+  animation-delay: -0.75s;
+}
+
+.two-months-page [data-stop='concert'] .two-hop {
+  animation-duration: 0.5s;
+}
+
+.two-months-page .two-lift {
+  animation: two-lift 1.5s ease-in-out infinite;
+}
+
+.two-months-page .two-spark {
+  fill: var(--two-lane);
+  opacity: 0;
+  animation: two-spark 1.2s ease-out both calc(1.25s + var(--n) * 0.06s);
+}
+
+.two-months-page .two-spark[data-kind='heart'] {
+  fill: #ff5fa0;
+}
+
+.two-months-page .two-spark[data-kind='dot'] {
+  fill: #7fe0ff;
+}
+
+.two-months-page .two-touch {
+  position: absolute;
+  inset-block: 45% 0;
+  border: 0;
+  background: transparent;
+}
+
+.two-months-page .two-touch:focus-visible {
+  outline-offset: -5px;
+}
+
+.two-months-page .two-touch-car {
+  inset-inline: 0 48%;
+}
+
+.two-months-page .two-touch-ghosts {
+  inset-inline: 53% 0;
+}
+
+/* — What the stop says — */
+
+.two-months-page .two-caption {
+  min-block-size: 9.2rem;
+  padding: 0.9rem 1rem 0;
+  text-align: center;
+}
+
+.two-months-page .two-caption-text {
+  animation: two-rise 0.5s ease both 0.15s;
+}
+
+.two-months-page .two-caption h2 {
+  font-size: var(--text-step-1);
+  font-weight: 800;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.two-months-page .two-caption-text p {
+  margin-block-start: 0.35rem;
+  color: var(--two-muted);
+  text-wrap: balance;
+}
+
+.two-months-page .two-notice {
+  margin-block-start: 0.4rem;
+  color: var(--two-lane);
+  font-weight: 700;
+  animation: two-rise 0.4s ease both;
+}
+
+/* — The plans — */
+
+.two-months-page .two-plans {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  padding: 0.5rem 1rem calc(env(safe-area-inset-bottom) + 1.1rem);
+}
+
+.two-months-page .two-plan {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  padding: 0.6rem 0.15rem 0.5rem;
+  border: 2px solid var(--two-edge);
+  border-radius: 0.9rem;
+  background: var(--two-kerb);
+  color: var(--two-ink);
+  font-size: var(--text-step-xs);
+  font-weight: 700;
+  line-height: 1.2;
+  transition:
+    scale 0.12s,
+    border-color 0.3s;
+}
+
+.two-months-page .two-plan:active {
+  scale: 0.92;
+}
+
+.two-months-page .two-icon {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  transition: opacity 0.3s;
+}
+
+/* The plans still to visit ask to be tapped, one after another. */
+.two-months-page
+  .two-plans:not([data-busy])
+  .two-plan:not([data-done], [data-locked])
+  .two-icon {
+  animation: two-ask 2.8s ease-in-out infinite calc(var(--n) * 0.25s);
+}
+
+.two-months-page .two-plans[data-busy] .two-icon {
+  opacity: 0.45;
+}
+
+.two-months-page .two-plan[data-done] {
+  border-color: var(--two-lane);
+}
+
+.two-months-page .two-plan[data-done]::after {
+  content: '';
+  position: absolute;
+  inset-block-start: -0.45rem;
+  inset-inline-end: -0.3rem;
+  inline-size: 1.3rem;
+  block-size: 1.3rem;
+  border-radius: 50%;
+  background: var(--two-lane)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.500l3.500 3.500L15 7' fill='none' stroke='%2315171b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  animation: two-pop 0.4s var(--two-spring) both;
+}
+
+.two-months-page .two-plan[data-locked] {
+  border-style: dashed;
+  border-color: #ff5fa0;
+}
+
+.two-months-page .two-plan[data-locked] .two-icon {
+  opacity: 0.55;
+}
+
+.two-months-page .two-plan[data-refused='odd'] {
+  animation: two-shake-odd 0.4s ease;
+}
+
+.two-months-page .two-plan[data-refused='even'] {
+  animation: two-shake-even 0.4s ease;
+}
+
+.two-months-page .two-plan[data-ready] {
+  border-color: #ff5fa0;
+  background: #5a1f42;
+  animation: two-invite 1s ease-in-out infinite;
+}
+
+/* — The ending — */
+
+.two-months-page .two-finale {
+  min-block-size: 100%;
+  max-inline-size: 32rem;
+  margin-inline: auto;
+  display: grid;
+  grid-template-rows: minmax(12rem, 1.4fr) auto auto minmax(auto, 0.3fr);
+  justify-items: center;
+  gap: 1rem;
+  padding: 0 1.25rem calc(env(safe-area-inset-bottom) + 1.5rem);
+  text-align: center;
+  background: radial-gradient(
+    ellipse 120% 55% at 50% 38%,
+    #3a2a66,
+    transparent 75%
+  );
+}
+
+.two-months-page .two-city {
+  align-self: end;
+  inline-size: calc(100% + 2.5rem);
+  max-block-size: 48svh;
+  overflow: visible;
+}
+
+.two-months-page .two-skyline {
+  fill: #26334a;
+}
+
+.two-months-page .two-street {
+  fill: #1c222c;
+}
+
+.two-months-page .two-traffic circle {
+  animation: two-pulse 1.3s ease-in-out infinite alternate;
+}
+
+.two-months-page .two-traffic g:nth-of-type(odd) circle {
+  animation-delay: -1.3s;
+}
+
+.two-months-page .two-rear {
+  animation:
+    two-settle 1.6s cubic-bezier(0.2, 0.8, 0.3, 1) both,
+    two-idle 0.6s ease-in-out infinite alternate 1.6s;
+}
+
+/* Three bars, three lines: each lights as its line is said. */
+.two-months-page .two-bar {
+  fill: #5a1a18;
+  animation: two-bar 0.5s ease both;
+}
+
+.two-months-page .two-bar[data-bar='0'] {
+  animation-delay: 1s;
+}
+
+.two-months-page .two-bar[data-bar='1'] {
+  animation-delay: 3.6s;
+}
+
+.two-months-page .two-bar[data-bar='2'] {
+  animation-delay: 6.2s;
+}
+
+.two-months-page .two-stick {
+  stroke: #7d8797;
+  stroke-width: 3;
+}
+
+.two-months-page .two-lens {
+  fill: #4fb3ff;
+}
+
+.two-months-page .two-plate {
+  fill: #ffffff;
+  stroke: #7d8797;
+  stroke-width: 1.5;
+}
+
+.two-months-page .two-plate-text {
+  fill: var(--two-black);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.two-months-page .two-pipe {
+  fill: #2a303a;
+  stroke: #a5afbd;
+  stroke-width: 2.5;
+}
+
+.two-months-page .two-story {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--two-muted);
+}
+
+.two-months-page .two-story p {
+  text-wrap: balance;
+}
+
+.two-months-page .two-punch {
+  font-size: clamp(1.4rem, 0.9rem + 2.4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.two-months-page .two-punch span {
+  display: block;
+}
+
+/* — Motion — */
+
+@keyframes two-rise {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+@keyframes two-lane {
+  to {
+    background-position-y: 80px;
+  }
+}
+
+@keyframes two-arrive {
+  from {
+    translate: 0 70svh;
+  }
+}
+
+@keyframes two-steer {
+  25% {
+    translate: -7px 0;
+    rotate: -1.5deg;
+  }
+  75% {
+    translate: 7px 0;
+    rotate: 1.5deg;
+  }
+}
+
+@keyframes two-invite {
+  50% {
+    scale: 1.05;
+  }
+}
+
+@keyframes two-lit {
+  from {
+    scale: 1.7;
+    background: var(--two-asphalt);
+    border-color: var(--two-edge);
+  }
+}
+
+@keyframes two-dashes {
+  from {
+    stroke-dashoffset: -600;
+  }
+}
+
+@keyframes two-come {
+  from {
+    translate: 420px 0;
+  }
+}
+
+@keyframes two-leave {
+  to {
+    translate: -460px 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes two-pop {
+  from {
+    scale: 0;
+  }
+}
+
+@keyframes two-vanish {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes two-spin {
+  from {
+    rotate: -1080deg;
+  }
+}
+
+@keyframes two-idle {
+  to {
+    translate: 0 -1.2px;
+  }
+}
+
+@keyframes two-beam {
+  0%,
+  75% {
+    opacity: 0.25;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes two-honk {
+  30% {
+    translate: 0 -9px;
+    rotate: -1.5deg;
+  }
+}
+
+@keyframes two-flash {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes two-bob {
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+@keyframes two-lift {
+  50% {
+    translate: 0 -16px;
+  }
+}
+
+@keyframes two-spark {
+  0% {
+    opacity: 0;
+    scale: 0.2;
+  }
+  25% {
+    opacity: 1;
+    scale: 1.2;
+  }
+  100% {
+    opacity: 0;
+    scale: 0.9;
+    translate: 0 -95px;
+  }
+}
+
+@keyframes two-pulse {
+  to {
+    opacity: 0.55;
+  }
+}
+
+@keyframes two-flicker {
+  50% {
+    opacity: 0.92;
+  }
+}
+
+@keyframes two-ask {
+  0%,
+  24%,
+  100% {
+    translate: 0 0;
+  }
+  10% {
+    translate: 0 -5px;
+    rotate: -5deg;
+  }
+}
+
+@keyframes two-shake-odd {
+  25%,
+  75% {
+    translate: -5px 0;
+  }
+  50% {
+    translate: 5px 0;
+  }
+}
+
+@keyframes two-shake-even {
+  25%,
+  75% {
+    translate: -5px 0;
+  }
+  50% {
+    translate: 5px 0;
+  }
+}
+
+@keyframes two-settle {
+  from {
+    translate: 0 200px;
+  }
+}
+
+@keyframes two-bar {
+  to {
+    fill: var(--two-tail);
+    filter: drop-shadow(0 0 6px var(--two-tail));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .two-months-page *,
+  .two-months-page *::before,
+  .two-months-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

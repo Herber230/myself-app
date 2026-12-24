@@ -1,6 +1,7 @@
 import { globSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import AxeBuilder from '@axe-core/playwright';
 import { workspaceRoot } from '@nx/devkit';
 import { expect, type Locator, type Page, test } from '@playwright/test';
 
@@ -237,6 +238,140 @@ test.describe('`/for/spooky/one-month/`', () => {
     });
     await page.goto(PATH);
     await tapOnFrom(page, 'Cover');
+    const loaded = await Promise.all(scripts);
+    expect(loaded.length).toBeGreaterThan(0);
+    for (const script of loaded) {
+      expect(script).not.toContain('EntityRepositoryTag');
+    }
+  });
+});
+
+test.describe('`/for/spooky/two-months/`', () => {
+  // Built for a phone first: play it at a phone's size.
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  const PATH = '/for/spooky/two-months/';
+  const FIRST_SEVEN = [
+    'Coffee',
+    'Movies',
+    'Gym',
+    'Matcha',
+    'Little tree',
+    'Beach',
+    'Mystery',
+  ];
+  const plan = (page: Page, name: string) => page.getByRole('button', { name });
+
+  /**
+   * Starts the game once the island has hydrated: until then a tap does
+   * nothing, so it taps again. The button breathes, hence `force`.
+   */
+  async function start(page: Page) {
+    const game = page.locator('.two-game');
+    await expect
+      .poll(async () => {
+        if (!(await game.isVisible())) {
+          await page
+            .getByRole('button', { name: 'Let’s plan something' })
+            .click({ force: true, timeout: 1000 })
+            .catch(() => undefined);
+        }
+        return game.isVisible();
+      })
+      .toBe(true);
+  }
+
+  /** Axe's findings, once every entrance has ended. */
+  async function violations(page: Page) {
+    await page.evaluate(() =>
+      Promise.all(
+        document
+          .getAnimations()
+          .filter(
+            animation =>
+              animation.effect?.getComputedTiming().iterations !== Infinity,
+          )
+          .map(animation => animation.finished.catch(() => undefined)),
+      ),
+    );
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    return violations.map(({ id, nodes }) => ({
+      id,
+      targets: nodes.map(node => node.target.join(' ')),
+    }));
+  }
+
+  test('is an English page, out of search, opening on its line', async ({
+    page,
+  }) => {
+    const response = await page.goto(PATH);
+    expect(response?.status()).toBe(200);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(
+      page.getByRole('heading', {
+        level: 1,
+        name: /making plans\. With you\./,
+      }),
+    ).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      'content',
+      'noindex, nofollow',
+    );
+  });
+
+  test('moves to its slash form, as the bucket answers', async ({
+    request,
+  }) => {
+    const response = await request.get('/for/spooky/two-months', {
+      maxRedirects: 0,
+    });
+    expect(response.status()).toBe(301);
+    expect(response.headers()['location']).toBe(PATH);
+  });
+
+  test('drives through every plan, the concert last, to the stop nobody planned', async ({
+    page,
+  }) => {
+    // Each stop plays for a while, and so does the ending.
+    test.slow();
+    await page.goto(PATH);
+    await start(page);
+
+    await plan(page, 'Concert').click({ force: true });
+    await expect(
+      page.getByText('Save this one for last. 7 plans to go.'),
+    ).toBeVisible();
+
+    for (const [n, name] of FIRST_SEVEN.entries()) {
+      await expect(page.locator('.two-plans')).not.toHaveAttribute('data-busy');
+      await plan(page, name).click({ force: true });
+      await expect(page.getByText(`Stop ${n + 1} of 8`)).toBeVisible();
+    }
+    await expect(page.getByText('The last stop is open!')).toBeVisible();
+    expect(await violations(page)).toEqual([]);
+
+    await plan(page, 'Concert').click({ force: true });
+    await expect(page.getByText('Stop 8 of 8')).toBeVisible();
+    await expect(page.getByText('It was always about you.')).toBeVisible({
+      timeout: 15_000,
+    });
+    expect(await violations(page)).toEqual([]);
+
+    await page.getByRole('button', { name: 'Play again' }).click();
+    await expect(page.locator('.two-intro')).toBeVisible();
+  });
+
+  test('ships none of the site’s entifix', async ({ page }) => {
+    const scripts: Promise<string>[] = [];
+    page.on('response', response => {
+      if (response.request().resourceType() === 'script') {
+        scripts.push(response.text());
+      }
+    });
+    await page.goto(PATH);
+    await start(page);
     const loaded = await Promise.all(scripts);
     expect(loaded.length).toBeGreaterThan(0);
     for (const script of loaded) {
