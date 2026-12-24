@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.15.0](https://github.com/Herber230/myself-app/compare/v1.14.0...v1.15.0) (2026-12-24)
+
+### Features
+
+* **myself-app:** add an unlisted two-month page at /for/spooky/two-months/ ([#93](https://github.com/Herber230/myself-app/issues/93)) ([2243c22](https://github.com/Herber230/myself-app/commit/2243c22a524e8a5280d7b83d532a6974fa4ed0b5))
+
 ## [1.14.0](https://github.com/Herber230/myself-app/compare/v1.13.0...v1.14.0) (2026-12-01)
 
 ### Features
